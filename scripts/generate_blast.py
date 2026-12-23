@@ -634,7 +634,7 @@ def render(days: list[Day]) -> str:
   <text x="32" y="38" fill="#22343d" font-family="Georgia,'Times New Roman',serif" font-size="22">Blast through the backlog</text>
   <text x="33" y="58" fill="#7d918c" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.4">EVERY ACTIVE MONTH GETS A DELIVERY</text>
   <text x="{width - 32}" y="38" text-anchor="end" fill="#22343d" font-family="Georgia,'Times New Roman',serif" font-size="22">{contributions}</text>
-  <text x="{width - 32}" y="58" text-anchor="end" fill="#7d918c" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.4">CONTRIBUTIONS IN THE LAST YEAR</text>
+  <text x="{width - 32}" y="58" text-anchor="end" fill="#7d918c" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.4">CONTRIBUTIONS IN THE PAST 12 MONTHS</text>
   <g>
     <animateTransform attributeName="transform" type="translate" values="{per_frame(lambda f: f'{fmt(f["shake"][0])} {fmt(f["shake"][1])}')}" {duration}/>
     <path d="M32 {GROUND_Y + 0.5}H{width - 32}" stroke="#cbd9d4"/>

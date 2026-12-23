@@ -1,4 +1,4 @@
-<img src="assets/hero.svg" width="100%" alt="Viroop Ramagiri: I automate the work nobody should have to do twice. A bot console types out results from his automations.">
+<img src="assets/hero.svg" width="100%" alt="Viroop Ramagiri: I bridge the gap between enterprise operations, cloud engineering and intelligent automation. A bot console types out results from his automations.">
 
 <p align="center">
   <a href="https://www.linkedin.com/in/viroopramagiri/"><b>LinkedIn</b></a> &nbsp;·&nbsp;
@@ -9,9 +9,9 @@
 
 <br>
 
-## This year's deliveries
+## Deliveries in the past 12 months
 
-My little colleague walks my contribution calendar every day. Each month I shipped something gets a parcel, and he knows better than to stand around waiting for it to land.
+A live view of my public GitHub activity. Each month with contributions receives a delivery, and its active days fill in by intensity. The animation is regenerated daily from my contribution calendar.
 
 <img src="assets/contributions-blast.svg" width="100%" alt="A pictogram figure walks along Viroop's GitHub contribution calendar, throws a parcel into each month with contributions, then ducks for cover as it explodes and fills the active days">
 
@@ -27,7 +27,7 @@ I've spent my career helping healthcare, banking and retail teams retire their m
 
 ## Case files
 
-Every bot starts with someone's bad afternoon. A few I've closed:
+Selected projects, each with the problem, the solution and the result:
 
 <table>
   <tr>
@@ -72,7 +72,7 @@ Every bot starts with someone's bad afternoon. A few I've closed:
 
 ## Receipts
 
-**Certified:** [UiPath Advanced RPA Developer](https://credentials.uipath.com/d6825e20-59ec-409b-b2bb-721c72cd32e2) (2023) · [Blue Prism Accredited Developer](https://www.credly.com/badges/11be5fb6-00c8-49f2-8032-22c2aaba0f95) (2019) · [Google Cloud Skills Badges](https://www.cloudskillsboost.google/public_profiles/b61a33f0-9c1e-4c66-9e70-038d9555ab8f) (2023)
+**Certified:** [UiPath Advanced RPA Developer](https://credentials.uipath.com/d6825e20-59ec-409b-b2bb-721c72cd32e2) · [Blue Prism Accredited Developer](https://www.credly.com/badges/11be5fb6-00c8-49f2-8032-22c2aaba0f95) · [Google Cloud Skills Badges](https://www.cloudskillsboost.google/public_profiles/b61a33f0-9c1e-4c66-9e70-038d9555ab8f)
 
 **Recently learned:** [Model Context Protocol](https://www.linkedin.com/learning/certificates/2e2ddcfc25701fc1479a6fe29009c6185a982f925cf7618f7d9b0d308bc6e933) · [AI agents with n8n](https://www.linkedin.com/learning/certificates/af8cb3b6b8e0b554e692016abc05d941deeaf4dcc3fa42736d3e8abb845b5d56) · [Agentic AI with ChatGPT](https://www.linkedin.com/learning/certificates/6e61ac5403cda6a7edc313e7aa5a389490a8f4d2f56594b889c6b6f22b2a5a6c) · [Git](https://www.linkedin.com/learning/certificates/4b839beaaac5490bbd88be02dd014331ae268402af3d486d55e714b7dc620cc8)
 
@@ -88,13 +88,7 @@ Every bot starts with someone's bad afternoon. A few I've closed:
 
 <br>
 
-## Off the clock
-
-I've coordinated events for the **Akshaya Patra Foundation**, mentored students at **St. Peter's Central Public School**, and hosted trips with **Back Packing & City Freaks**. These days I'm working on my Spanish in Barcelona, *poco a poco*.
-
-<br>
-
 <p align="center">
-  <b>Got a task your team keeps sighing about?</b><br>
-  <a href="https://www.linkedin.com/in/viroopramagiri/">Send it my way →</a>
+  <b>Looking to automate a process?</b><br>
+  <a href="https://www.linkedin.com/in/viroopramagiri/">Let's connect on LinkedIn →</a>
 </p>

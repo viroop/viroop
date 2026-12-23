@@ -25,7 +25,7 @@ def fmt(value: float) -> str:
 
 
 def key_times(*fractions: float) -> str:
-    return ";".join(fmt(value) if value not in (0, 1) else str(int(value)) for value in fractions)
+    return ";".join(f"{value:.4f}".rstrip("0").rstrip(".") if value not in (0, 1) else str(int(value)) for value in fractions)
 
 
 def pictogram(x: float, ground: float, ink: str, knockout: str, near_arm=(16, 16), far_arm=(-8, 16)) -> str:
@@ -67,34 +67,40 @@ def hero() -> str:
     width, height, cycle = 1000, 290, 16.0
     lines = [
         ("$", "run invoice-price-validation", MINT),
-        ("✓", "supplier prices checked in under 5 seconds", "#cfe0da"),
-        ("$", "run handwriting-agent --lang de,en", MINT),
-        ("✓", "95%+ accuracy, handwritten corrections applied", "#cfe0da"),
+        ("✓", "prices validated in under 5 s", "#cfe0da"),
+        ("$", "run handwriting-agent", MINT),
+        ("✓", "95%+ accuracy on multilingual invoices", "#cfe0da"),
         ("$", "run password-rotation", MINT),
-        ("✓", "Azure Key Vault updated, weekend saved", "#cfe0da"),
+        ("✓", "Key Vault updated before expiry", "#cfe0da"),
         ("$", "run aws-cost-review", MINT),
-        ("✓", "top savings report ready in under 30 seconds", "#cfe0da"),
+        ("✓", "savings report ready in under 30 s", "#cfe0da"),
     ]
-    console_x, console_y, line_gap = 585, 64, 21
-    clips, texts, clock = [], [], 0.8
+    console_x, console_y, console_width, line_gap, char = 560, 46, 410, 21, 7.4
+    text_x = console_x + 18
+    row = lambda index: console_y + 46 + index * line_gap
+    clips, texts, cursor, clock = [], [], [(0.0, text_x, row(0))], 0.8
     for index, (prompt, text, color) in enumerate(lines):
-        y = console_y + 46 + index * line_gap
+        typed = (len(text) + 2) * char
         begin = clock
-        end = begin + (0.55 if prompt == "$" else 0.22)
+        end = begin + (len(text) * 0.035 if prompt == "$" else 0.2)
         clock = end + (0.3 if prompt == "$" else 0.75)
         times = key_times(0, begin / cycle, end / cycle, 14.6 / cycle, 15.2 / cycle, 1)
         clips.append(
-            f'<clipPath id="line{index}"><rect x="{console_x + 18}" y="{y - 13}" height="18" width="0">'
-            f'<animate attributeName="width" values="0;0;340;340;340;0" keyTimes="{times}" dur="{fmt(cycle)}s" repeatCount="indefinite"/></rect></clipPath>'
+            f'<clipPath id="line{index}"><rect x="{text_x - 2}" y="{row(index) - 13}" height="18" width="0">'
+            f'<animate attributeName="width" values="0;0;{fmt(typed)};{fmt(typed)};{fmt(typed)};0" keyTimes="{times}" dur="{fmt(cycle)}s" repeatCount="indefinite"/></rect></clipPath>'
         )
         texts.append(
-            f'<g clip-path="url(#line{index})"><text x="{console_x + 18}" y="{y}" font-family="{MONO}" font-size="12.5" fill="{color}">'
+            f'<g clip-path="url(#line{index})"><text x="{text_x}" y="{row(index)}" font-family="{MONO}" font-size="12" fill="{color}">'
             f'<tspan fill="{MINT if prompt == "$" else "#5fd3a6"}">{prompt}</tspan> {text}</text></g>'
         )
-    cursor_y = console_y + 46 + len(lines) * line_gap
+        cursor += [(begin, text_x, row(index)), (end, text_x + typed, row(index)), (end + 0.02, text_x, row(index + 1))]
+    cursor += [(14.6, text_x, row(len(lines))), (15.2, text_x, row(0)), (cycle, text_x, row(0))]
+    cursor_times = key_times(*[time / cycle for time, _, _ in cursor])
+    cursor_x = ";".join(fmt(x) for _, x, _ in cursor)
+    cursor_y = ";".join(fmt(y - 11) for _, _, y in cursor)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title description">
   <title id="title">Viroop Ramagiri: automation engineer</title>
-  <desc id="description">A bot console types out results from Viroop's automations while a pictogram figure points at it.</desc>
+  <desc id="description">Viroop bridges enterprise operations, cloud engineering and intelligent automation. A bot console types out results from his automations while a pictogram figure points at it.</desc>
   <defs>
     <linearGradient id="hero" x2="1" y2="1"><stop stop-color="{INK}"/><stop offset="1" stop-color="{DEEP}"/></linearGradient>
     <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="10" height="10" rx="2" fill="#ffffff" opacity=".025"/></pattern>
@@ -104,18 +110,22 @@ def hero() -> str:
   <rect width="{width}" height="{height}" rx="18" fill="url(#grid)"/>
   <text x="48" y="74" font-family="{MONO}" font-size="13" fill="{MINT}" letter-spacing="2">HELLO, I'M</text>
   <text x="46" y="122" font-family="{SERIF}" font-size="44" fill="#ffffff">Viroop Ramagiri</text>
-  <text x="48" y="160" font-family="{SANS}" font-size="17" fill="#cfe0da">I automate the work nobody should</text>
-  <text x="48" y="184" font-family="{SANS}" font-size="17" fill="#cfe0da">have to do twice.</text>
+  <text x="48" y="160" font-family="{SANS}" font-size="16.5" fill="#cfe0da">I bridge the gap between enterprise operations,</text>
+  <text x="48" y="183" font-family="{SANS}" font-size="16.5" fill="#cfe0da">cloud engineering and intelligent automation.</text>
   <text x="48" y="228" font-family="{SANS}" font-size="12.5" fill="#8fa7a0" letter-spacing=".6">RPA · CLOUD · DOCUMENT AI · AGENTS</text>
   <text x="48" y="249" font-family="{SANS}" font-size="12.5" fill="#8fa7a0" letter-spacing=".6">OTTO GROUP ONE.O · BARCELONA</text>
-  <path d="M440 {height - 26}H{console_x - 8}" stroke="#2e434d" stroke-width="2" stroke-linecap="round"/>
-  <g transform="translate(505 {height - 27}) scale(1.7) translate(-505 {-(height - 27)})">{pictogram(505, height - 27, "#e8f0ed", DEEP, near_arm=(118, -12), far_arm=(-10, 18))}</g>
+  <path d="M430 {height - 26}H{console_x - 8}" stroke="#2e434d" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(488 {height - 27}) scale(1.6) translate(-488 {-(height - 27)})">{pictogram(488, height - 27, "#e8f0ed", DEEP, near_arm=(118, -12), far_arm=(-10, 18))}</g>
   <g>
-    <rect x="{console_x}" y="{console_y}" width="370" height="{len(lines) * line_gap + 64}" rx="12" fill="#101a1f" stroke="#2e434d"/>
+    <rect x="{console_x}" y="{console_y}" width="{console_width}" height="{len(lines) * line_gap + 62}" rx="12" fill="#101a1f" stroke="#2e434d"/>
     <circle cx="{console_x + 18}" cy="{console_y + 17}" r="4.5" fill="#ff6b5b"/><circle cx="{console_x + 33}" cy="{console_y + 17}" r="4.5" fill="#ffc94d"/><circle cx="{console_x + 48}" cy="{console_y + 17}" r="4.5" fill="#5fd3a6"/>
-    <text x="{console_x + 352}" y="{console_y + 21}" text-anchor="end" font-family="{MONO}" font-size="11" fill="#5d7480">bots.log</text>
+    <text x="{console_x + console_width - 18}" y="{console_y + 21}" text-anchor="end" font-family="{MONO}" font-size="11" fill="#5d7480">bots.log</text>
     {"".join(texts)}
-    <rect x="{console_x + 18}" y="{cursor_y - 11}" width="8" height="14" fill="{MINT}"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect>
+    <rect x="{text_x}" y="{row(0) - 11}" width="7" height="14" fill="{MINT}">
+      <animate attributeName="x" values="{cursor_x}" keyTimes="{cursor_times}" dur="{fmt(cycle)}s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="{cursor_y}" keyTimes="{cursor_times}" calcMode="discrete" dur="{fmt(cycle)}s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur=".9s" repeatCount="indefinite"/>
+    </rect>
   </g>
 </svg>
 """
@@ -124,7 +134,7 @@ def hero() -> str:
 def process() -> str:
     width, height, cycle = 1000, 230, 11.0
     steps = [
-        ("Spot it", "the task people sigh about"),
+        ("Spot it", "repetitive, rule-based work"),
         ("Map it", "every click, rule and exception"),
         ("Bot it", "UiPath · Blue Prism · Python"),
         ("Ship it", "AWS · Azure · CI/CD"),
