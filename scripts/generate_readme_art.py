@@ -64,27 +64,29 @@ def parcel(scale: float = 1.0) -> str:
 
 
 def hero() -> str:
-    width, height, cycle = 1000, 290, 16.0
+    width, height, cycle = 1000, 290, 22.0
     lines = [
+        ("$", "run invoice-agent --rag", MINT),
+        ("✓", "95%+ accuracy on multilingual invoices", "#cfe0da"),
+        ("$", "run gemini-vision --classify", MINT),
+        ("✓", "product photos labelled front and back", "#cfe0da"),
         ("$", "run invoice-price-validation", MINT),
         ("✓", "prices validated in under 5 s", "#cfe0da"),
-        ("$", "run handwriting-agent", MINT),
-        ("✓", "95%+ accuracy on multilingual invoices", "#cfe0da"),
-        ("$", "run password-rotation", MINT),
-        ("✓", "Key Vault updated before expiry", "#cfe0da"),
         ("$", "run aws-cost-review", MINT),
         ("✓", "savings report ready in under 30 s", "#cfe0da"),
     ]
+    reset_start, reset_end = cycle - 1.6, cycle - 1.0
     console_x, console_y, console_width, line_gap, char = 560, 46, 410, 21, 7.4
     text_x = console_x + 18
     row = lambda index: console_y + 46 + index * line_gap
-    clips, texts, cursor, clock = [], [], [(0.0, text_x, row(0))], 0.8
+    clips, texts, cursor, clock = [], [], [(0.0, text_x, row(0))], 1.0
     for index, (prompt, text, color) in enumerate(lines):
         typed = (len(text) + 2) * char
         begin = clock
-        end = begin + (len(text) * 0.035 if prompt == "$" else 0.2)
-        clock = end + (0.3 if prompt == "$" else 0.75)
-        times = key_times(0, begin / cycle, end / cycle, 14.6 / cycle, 15.2 / cycle, 1)
+        # Commands are typed at a human pace; results print almost at once.
+        end = begin + (len(text) * 0.075 if prompt == "$" else 0.35)
+        clock = end + (0.6 if prompt == "$" else 1.1)
+        times = key_times(0, begin / cycle, end / cycle, reset_start / cycle, reset_end / cycle, 1)
         clips.append(
             f'<clipPath id="line{index}"><rect x="{text_x - 2}" y="{row(index) - 13}" height="18" width="0">'
             f'<animate attributeName="width" values="0;0;{fmt(typed)};{fmt(typed)};{fmt(typed)};0" keyTimes="{times}" dur="{fmt(cycle)}s" repeatCount="indefinite"/></rect></clipPath>'
@@ -94,13 +96,15 @@ def hero() -> str:
             f'<tspan fill="{MINT if prompt == "$" else "#5fd3a6"}">{prompt}</tspan> {text}</text></g>'
         )
         cursor += [(begin, text_x, row(index)), (end, text_x + typed, row(index)), (end + 0.02, text_x, row(index + 1))]
-    cursor += [(14.6, text_x, row(len(lines))), (15.2, text_x, row(0)), (cycle, text_x, row(0))]
+    if clock > reset_start:
+        raise ValueError("Console lines must finish typing before the console resets")
+    cursor += [(reset_start, text_x, row(len(lines))), (reset_end, text_x, row(0)), (cycle, text_x, row(0))]
     cursor_times = key_times(*[time / cycle for time, _, _ in cursor])
     cursor_x = ";".join(fmt(x) for _, x, _ in cursor)
     cursor_y = ";".join(fmt(y - 11) for _, _, y in cursor)
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title description">
   <title id="title">Viroop Ramagiri: automation engineer</title>
-  <desc id="description">Viroop bridges enterprise operations, cloud engineering and intelligent automation. A bot console types out results from his automations while a pictogram figure points at it.</desc>
+  <desc id="description">Viroop helps enterprises scale with AI agents and automation on AWS, Azure and Google Cloud. A console types out results from his AI agents and automations while a pictogram figure points at it.</desc>
   <defs>
     <linearGradient id="hero" x2="1" y2="1"><stop stop-color="{INK}"/><stop offset="1" stop-color="{DEEP}"/></linearGradient>
     <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="10" height="10" rx="2" fill="#ffffff" opacity=".025"/></pattern>
@@ -110,9 +114,9 @@ def hero() -> str:
   <rect width="{width}" height="{height}" rx="18" fill="url(#grid)"/>
   <text x="48" y="74" font-family="{MONO}" font-size="13" fill="{MINT}" letter-spacing="2">HELLO, I'M</text>
   <text x="46" y="122" font-family="{SERIF}" font-size="44" fill="#ffffff">Viroop Ramagiri</text>
-  <text x="48" y="160" font-family="{SANS}" font-size="16.5" fill="#cfe0da">I bridge the gap between enterprise operations,</text>
-  <text x="48" y="183" font-family="{SANS}" font-size="16.5" fill="#cfe0da">cloud engineering and intelligent automation.</text>
-  <text x="48" y="228" font-family="{SANS}" font-size="12.5" fill="#8fa7a0" letter-spacing=".6">RPA · CLOUD · DOCUMENT AI · AGENTS</text>
+  <text x="48" y="160" font-family="{SANS}" font-size="16.5" fill="#cfe0da">I help enterprises scale with AI agents and</text>
+  <text x="48" y="183" font-family="{SANS}" font-size="16.5" fill="#cfe0da">automation on AWS, Azure and Google Cloud.</text>
+  <text x="48" y="228" font-family="{SANS}" font-size="12.5" fill="#8fa7a0" letter-spacing=".6">AI AGENTS · GENAI · AUTOMATION · MULTI-CLOUD</text>
   <text x="48" y="249" font-family="{SANS}" font-size="12.5" fill="#8fa7a0" letter-spacing=".6">OTTO GROUP ONE.O · BARCELONA</text>
   <path d="M430 {height - 26}H{console_x - 8}" stroke="#2e434d" stroke-width="2" stroke-linecap="round"/>
   <g transform="translate(488 {height - 27}) scale(1.6) translate(-488 {-(height - 27)})">{pictogram(488, height - 27, "#e8f0ed", DEEP, near_arm=(100, 45), far_arm=(-10, 18))}</g>
@@ -136,7 +140,7 @@ def process() -> str:
     steps = [
         ("Spot it", "repetitive, rule-based work"),
         ("Map it", "every click, rule and exception"),
-        ("Bot it", "UiPath · Blue Prism · Python"),
+        ("Build it", "AI agents · bots · pipelines"),
         ("Ship it", "AWS · Azure · CI/CD"),
         ("Hand it back", "hours returned to the team"),
     ]
@@ -193,9 +197,9 @@ def process() -> str:
 def toolbelt() -> str:
     width = 1000
     groups = [
-        ("AUTOMATE", ["UiPath", "Blue Prism", "Power Automate", "n8n", "SAP"]),
+        ("AI &amp; AGENTS", ["GenAI", "AI agents", "RAG", "MCP", "Gemini", "UiPath Agents", "Document Understanding"]),
+        ("AUTOMATION", ["UiPath", "Blue Prism", "Power Automate", "n8n", "SAP", "OCR"]),
         ("CLOUD", ["AWS Lambda", "S3 · ECR", "Azure", "Google Cloud", "Docker"]),
-        ("INTELLIGENCE", ["GenAI", "RAG", "AI agents", "MCP", "Document Understanding", "OCR"]),
         ("DELIVERY", ["Python", "GitHub Actions", "Terraform", "AWS CDK", "Azure DevOps", "Jenkins"]),
     ]
     column, chips, bottom = (width - 64) / 4, [], 0
@@ -225,9 +229,13 @@ def toolbelt() -> str:
 
 
 def main() -> None:
+    from xml.dom import minidom
+
     ASSETS.mkdir(exist_ok=True)
     for name, render in (("hero.svg", hero), ("process.svg", process), ("toolbelt.svg", toolbelt)):
-        (ASSETS / name).write_text(render(), encoding="utf-8", newline="\n")
+        svg = render()
+        minidom.parseString(svg)
+        (ASSETS / name).write_text(svg, encoding="utf-8", newline="\n")
         print(f"Wrote assets/{name}")
 
 

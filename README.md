@@ -1,4 +1,4 @@
-<img src="assets/hero.svg" width="100%" alt="Viroop Ramagiri: I bridge the gap between enterprise operations, cloud engineering and intelligent automation. A bot console types out results from his automations.">
+<img src="assets/hero.svg" width="100%" alt="Viroop Ramagiri: I help enterprises scale with AI agents and automation on AWS, Azure and Google Cloud. A console types out results from his AI agents and automations.">
 
 <p align="center">
   <a href="https://www.linkedin.com/in/viroopramagiri/"><b>LinkedIn</b></a> &nbsp;·&nbsp;
@@ -10,7 +10,7 @@
 
 <br>
 
-## Deliveries in the past 12 months
+## Shipped, month by month
 
 My little colleague walks my contribution calendar every day. Each month I shipped something gets a parcel, and its active days light up the moment it lands.
 
@@ -20,9 +20,9 @@ My little colleague walks my contribution calendar every day. Each month I shipp
 
 ## How I work
 
-I've spent my career helping healthcare, banking and retail teams retire their most repetitive work, from Fortune 500 companies like Optum and Wells Fargo to Otto Group one.O today. The recipe rarely changes:
+I design automation end to end, from the first process map to AI agents running in production. I've automated back-office work for healthcare and banking teams at Fortune 500 companies such as Optum and Wells Fargo, and today I build AI agents, document intelligence and multi-cloud automation at Otto Group one.O. Every project follows the same five steps:
 
-<img src="assets/process.svg" width="100%" alt="Five steps: spot it, map it, bot it, ship it, hand it back">
+<img src="assets/process.svg" width="100%" alt="Five steps: spot it, map it, build it with AI agents, bots and pipelines, ship it, hand it back">
 
 <br>
 
@@ -37,11 +37,6 @@ Selected projects, each with the problem, the solution and the result:
     <th width="28%">Case closed</th>
   </tr>
   <tr>
-    <td>Holiday price changes slipped through supplier invoices, and manual checks couldn't keep up.</td>
-    <td>A serverless pipeline: SharePoint → S3 → OCR in a containerised AWS Lambda → price check against master data → Power Automate alert.</td>
-    <td><b>Under 5 seconds</b> per invoice, and it scales through peak weeks.</td>
-  </tr>
-  <tr>
     <td>Handwritten German notes on invoices quietly overrode the printed dates and prices.</td>
     <td>A UiPath agent using RAG and GenAI that translates the notes and applies corrections ahead of printed values, with an audit trail.</td>
     <td><b>95%+ accuracy</b> on multilingual invoices.</td>
@@ -50,6 +45,11 @@ Selected projects, each with the problem, the solution and the result:
     <td>Product photos had to be sorted by hand into front and back views.</td>
     <td>A Python bot that asks Gemini which side each garment shows and renames the file automatically.</td>
     <td><b>Zero manual sorting.</b></td>
+  </tr>
+  <tr>
+    <td>Holiday price changes slipped through supplier invoices, and manual checks couldn't keep up.</td>
+    <td>A serverless pipeline: SharePoint → S3 → OCR in a containerised AWS Lambda → price check against master data → Power Automate alert.</td>
+    <td><b>Under 5 seconds</b> per invoice, and it scales through peak weeks.</td>
   </tr>
   <tr>
     <td>Expiring passwords broke automations over the weekend, when nobody was around to fix them.</td>
@@ -94,7 +94,7 @@ I share what I build. Sessions at **[one.25](https://og2.me/one.25)** (September
 
 ## The toolbelt
 
-<img src="assets/toolbelt.svg" width="100%" alt="Toolbelt. Automate: UiPath, Blue Prism, Power Automate, n8n, SAP. Cloud: AWS Lambda, S3, ECR, Azure, Google Cloud, Docker. Intelligence: GenAI, RAG, AI agents, MCP, Document Understanding, OCR. Delivery: Python, GitHub Actions, Terraform, AWS CDK, Azure DevOps, Jenkins.">
+<img src="assets/toolbelt.svg" width="100%" alt="Toolbelt. AI and agents: GenAI, AI agents, RAG, MCP, Gemini, UiPath Agents, Document Understanding. Automation: UiPath, Blue Prism, Power Automate, n8n, SAP, OCR. Cloud: AWS Lambda, S3, ECR, Azure, Google Cloud, Docker. Delivery: Python, GitHub Actions, Terraform, AWS CDK, Azure DevOps, Jenkins.">
 
 <br>
 

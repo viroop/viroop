@@ -632,7 +632,7 @@ def render(days: list[Day]) -> str:
   </defs>
   <rect x="1" y="1" width="{width - 2}" height="358" rx="16" fill="url(#card)" stroke="#dce5e2"/>
   <text x="32" y="38" fill="#22343d" font-family="Georgia,'Times New Roman',serif" font-size="22">Blast through the backlog</text>
-  <text x="33" y="58" fill="#7d918c" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.4">EVERY ACTIVE MONTH GETS A DELIVERY</text>
+  <text x="33" y="58" fill="#7d918c" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.4">PUBLIC GITHUB ACTIVITY</text>
   <text x="{width - 32}" y="38" text-anchor="end" fill="#22343d" font-family="Georgia,'Times New Roman',serif" font-size="22">{contributions}</text>
   <text x="{width - 32}" y="58" text-anchor="end" fill="#7d918c" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.4">CONTRIBUTIONS IN THE PAST 12 MONTHS</text>
   <g>
@@ -657,7 +657,6 @@ def render(days: list[Day]) -> str:
     {newline.join(rubble)}
     </g>
   </g>
-  <text x="33" y="346" fill="#7d918c" font-family="Arial,sans-serif" font-size="9.5" letter-spacing=".6">ONE DELIVERY PER ACTIVE MONTH</text>
   <text x="{width - 184}" y="346" fill="#7d918c" font-family="Arial,sans-serif" font-size="9.5">Less</text>
   <g transform="translate({width - 157} 337.5)">{legend}</g>
   <text x="{width - 85}" y="346" fill="#7d918c" font-family="Arial,sans-serif" font-size="9.5">More</text>
