@@ -24,17 +24,19 @@ OUTPUT = ROOT / "assets" / "journey.svg"
 # Career order: the Hyderabad logos as they appear on the LinkedIn banner, then Otto Group one.O.
 HYDERABAD_LOGOS = sorted((ROOT / "logos").glob("1000000*.png"))
 OTTO_LOGO = ROOT / "logos" / "OTTO1.png"
+JOINED = [2015, 2017, 2020, 2022, 2023, 2024]
 
 FPS = 24
 WIDTH, HEIGHT, GROUND = 1000, 330, 262
-PAPER, INK, SKYLINE, BUILDINGS = "#fbfcfb", fig.INK, "#d9e5e0", "#e8efec"
-MINT, MUTED = "#79bea6", "#7d918c"
+PAPER, INK, SKYLINE, BUILDINGS = "#fbfcfb", fig.INK, "#d9e5e0", "#e6eeea"
+MINT, LEAF, MUTED = "#79bea6", "#1d6959", "#7d918c"
 MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 
 SPEED = 60.0
-SIGN_X = [95, 185, 275, 365]
-PACK_X, AIRPORT_X, LAND_X, OTTO_X = 418, 468, 735, 905
-PACK_TIME, FLIGHT_TIME = 1.8, 3.2
+SIGN_X = [80, 155, 230, 305, 380]
+PACK_X, AIRPORT_X, LAND_X, OTTO_X = 425, 468, 735, 905
+PACK_TIME, FLIGHT_TIME = 1.6, 3.2
+CARRY = (14, 78)
 FLIGHT_PATH = (
     f"M{AIRPORT_X + 12} {GROUND - 7}L506 {GROUND - 7}"
     f"C548 {GROUND - 7} 548 128 604 128C660 128 660 {GROUND - 7} 702 {GROUND - 7}L{LAND_X} {GROUND - 7}"
@@ -125,15 +127,17 @@ def animate_frames(timeline):
             amount = 0.0
         previous = x
 
-        # Packing: bend down for the laptop, lift it over the shoulder into the backpack.
+        # The laptop is carried in the near hand, then lifted over the shoulder into the backpack.
         stage = (time - timeline["pack"]) / PACK_TIME
         lean = 0.0
         swing = 26 * amount * math.sin(phase)
         near_arm, far_arm = (swing, 16 + 22 * amount), (-swing, 16 + 22 * amount)
-        if 0 <= stage <= 1:
-            lean = keyed(stage, [(0, 0), (0.25, 34), (0.45, 34), (0.65, -4), (0.8, 0), (1, 0)])
-            near_arm = (keyed(stage, [(0, 0), (0.25, 18), (0.45, 18), (0.68, -150), (0.8, -150), (1, 0)]),
-                        keyed(stage, [(0, 16), (0.25, 4), (0.45, 4), (0.68, 70), (0.8, 70), (1, 16)]))
+        if stage < 0:
+            near_arm = (CARRY[0] + 4 * amount * math.sin(phase), CARRY[1])
+        elif stage <= 1:
+            lean = keyed(stage, [(0, 0), (0.35, -5), (0.6, 0), (1, 0)])
+            near_arm = (keyed(stage, [(0, CARRY[0]), (0.35, -150), (0.55, -150), (0.85, 0), (1, 0)]),
+                        keyed(stage, [(0, CARRY[1]), (0.35, 70), (0.55, 70), (0.85, 16), (1, 16)]))
 
         near = fig.leg_points(*fig.gait(phase, amount, 17))
         far = fig.leg_points(*fig.gait(phase + math.pi, amount, -13))
@@ -185,32 +189,63 @@ def charminar(cx: float) -> str:
 
 def sagrada_familia(cx: float) -> str:
     """Flat skyline silhouette of the Sagrada Familia: nave plus a cluster of spires and a crane."""
-    parts = [f'<path d="M{cx - 70} {GROUND}V{GROUND - 44}L{cx - 40} {GROUND - 62}H{cx + 44}L{cx + 70} {GROUND - 44}V{GROUND}Z" fill="{SKYLINE}"/>']
-    spires = [(-52, 108, 9), (-36, 132, 10), (-20, 150, 11), (-4, 172, 13), (14, 156, 11), (30, 138, 10), (46, 118, 9)]
-    for offset, height, half in spires:
+    parts = [f'<path d="M{cx - 80} {GROUND}V{GROUND - 46}L{cx - 48} {GROUND - 66}H{cx + 48}L{cx + 80} {GROUND - 46}V{GROUND}Z" fill="{SKYLINE}"/>']
+    # Completed basilica: Nativity and Passion bell towers, the four Evangelists,
+    # the Tower of the Virgin Mary (star) and the central Tower of Jesus Christ (cross).
+    towers = [(-74, 108, 6), (-63, 124, 6.5), (-52, 118, 6), (52, 118, 6), (63, 126, 6.5), (74, 110, 6),
+              (-42, 146, 9), (-30, 160, 9.5), (30, 160, 9.5), (-16, 172, 10), (16, 172, 10), (0, 206, 12.5)]
+    for offset, height, half in towers:
         x, top = cx + offset, GROUND - height
-        shoulder = top + height * 0.38
+        shoulder = top + height * 0.4
         parts.append(
-            f'<path d="M{x - half} {GROUND - 40}L{fmt(x - half * 0.85)} {fmt(shoulder)}Q{fmt(x - half * 0.5)} {fmt(top + 14)} {x} {top}'
-            f'Q{fmt(x + half * 0.5)} {fmt(top + 14)} {fmt(x + half * 0.85)} {fmt(shoulder)}L{x + half} {GROUND - 40}Z" fill="{SKYLINE}"/>'
-            f'<circle cx="{x}" cy="{top}" r="{fmt(half * 0.38)}" fill="{SKYLINE}"/>'
+            f'<path d="M{x - half} {GROUND - 44}L{fmt(x - half * 0.85)} {fmt(shoulder)}Q{fmt(x - half * 0.5)} {fmt(top + 14)} {x} {top}'
+            f'Q{fmt(x + half * 0.5)} {fmt(top + 14)} {fmt(x + half * 0.85)} {fmt(shoulder)}L{x + half} {GROUND - 44}Z" fill="{SKYLINE}"/>'
         )
-    crane_x = cx + 92
-    parts.append(
-        f'<path d="M{crane_x} {GROUND}V{GROUND - 168}M{crane_x - 30} {GROUND - 162}H{crane_x + 34}M{crane_x - 26} {GROUND - 162}V{GROUND - 136}" '
-        f'stroke="{SKYLINE}" stroke-width="3" fill="none"/>'
+        if offset == 0:
+            parts.append(f'<path d="M{x} {top + 2}V{top - 16}M{x - 6} {top - 9}H{x + 6}" stroke="{SKYLINE}" stroke-width="3" stroke-linecap="round"/>')
+        elif offset == -42:
+            star = " ".join(f"{fmt(x + (6 if i % 2 == 0 else 2.6) * math.sin(i * math.pi / 6))},{fmt(top - 6 - (6 if i % 2 == 0 else 2.6) * math.cos(i * math.pi / 6))}" for i in range(12))
+            parts.append(f'<polygon points="{star}" fill="{SKYLINE}"/>')
+        else:
+            parts.append(f'<circle cx="{x}" cy="{top}" r="{fmt(half * 0.4)}" fill="{SKYLINE}"/>')
+    for offset in (-60, -20, 20, 60):
+        parts.append(f'<path d="M{cx + offset - 7} {GROUND}V{GROUND - 22}Q{cx + offset} {GROUND - 32} {cx + offset + 7} {GROUND - 22}V{GROUND}Z" fill="{PAPER}" opacity=".7"/>')
+    return "".join(parts)
+
+
+def windows(x: float, y: float, w: float, h: float, columns: int) -> str:
+    gap = w / (columns + 1)
+    return "".join(f'<path d="M{fmt(x + gap * (i + 1))} {fmt(y + 6)}V{fmt(y + h - 4)}" stroke="{PAPER}" stroke-width="1.4" stroke-dasharray="3 3"/>' for i in range(columns))
+
+
+def tower(x: float, w: float, h: float, slant: float = 0) -> str:
+    top = GROUND - h
+    return (f'<path d="M{x} {GROUND}V{fmt(top + slant)}L{x + w} {top}V{GROUND}Z" fill="{BUILDINGS}"/>'
+            + windows(x, top + slant, w, h - slant, max(1, int(w // 7))))
+
+
+def hyderabad_city() -> str:
+    """HITEC City towers and Cyber Towers, kept well below the Charminar."""
+    cyber_x, cyber_w = 408, 46
+    cyber = (
+        f'<path d="M{cyber_x} {GROUND}V{GROUND - 64}A{cyber_w / 2} {cyber_w / 2} 0 0 1 {cyber_x + cyber_w} {GROUND - 64}V{GROUND}Z" fill="{BUILDINGS}"/>'
+        + "".join(f'<path d="M{cyber_x + 3} {GROUND - y}H{cyber_x + cyber_w - 3}" stroke="{PAPER}" stroke-width="1.4"/>' for y in range(14, 66, 9))
     )
-    return "".join(parts)
+    return (tower(34, 22, 64) + tower(60, 16, 88, 8) + tower(126, 20, 54) + tower(330, 18, 72, 6)
+            + tower(352, 22, 92, 10) + cyber + tower(458, 16, 58))
 
 
-def low_buildings(x0: float, x1: float, seed: int) -> str:
-    parts, x = [], x0
-    while x < x1:
-        width = 18 + 14 * fig.noise(seed + x)
-        height = 22 + 34 * fig.noise(seed * 3 + x)
-        parts.append(f'<rect x="{fmt(x)}" y="{fmt(GROUND - height)}" width="{fmt(width - 3)}" height="{fmt(height)}" fill="{BUILDINGS}"/>')
-        x += width
-    return "".join(parts)
+def barcelona_city() -> str:
+    """Torre Glòries and the W Hotel sail, kept well below the Sagrada Familia."""
+    glories_x, glories_w, glories_h = 748, 28, 104
+    glories = (
+        f'<path d="M{glories_x} {GROUND}V{GROUND - glories_h * 0.62}C{glories_x} {GROUND - glories_h} {glories_x + glories_w} {GROUND - glories_h} '
+        f'{glories_x + glories_w} {GROUND - glories_h * 0.62}V{GROUND}Z" fill="{BUILDINGS}"/>'
+        + "".join(f'<path d="M{glories_x + 2} {GROUND - y}H{glories_x + glories_w - 2}" stroke="{PAPER}" stroke-width="1.2" stroke-dasharray="2 2"/>' for y in range(10, 66, 7))
+    )
+    sail_x = 950
+    sail = f'<path d="M{sail_x} {GROUND}V{GROUND - 88}Q{sail_x + 26} {GROUND - 60} {sail_x + 24} {GROUND}Z" fill="{BUILDINGS}"/>'
+    return tower(705, 20, 52) + tower(726, 18, 70, 6) + glories + tower(926, 20, 60) + sail
 
 
 def path_length(points) -> float:
@@ -244,25 +279,29 @@ def render() -> str:
     hold_end, fade_end = timeline["hold_end"], timeline["fade_end"]
 
     signs = []
-    for (path, x), visit in zip([*zip(HYDERABAD_LOGOS, SIGN_X), (OTTO_LOGO, OTTO_X)], timeline["visits"]):
+    entries = [*zip(HYDERABAD_LOGOS, SIGN_X), (OTTO_LOGO, OTTO_X)]
+    for (path, x), visit, year in zip(entries, timeline["visits"], JOINED):
         uri, aspect = logo_uri(path)
         w, h = (34, 34 / aspect) if aspect >= 1 else (34 * aspect, 34)
         top = GROUND - 112
         image = f'href="{uri}" x="{fmt(x - w / 2)}" y="{fmt(top + 23 - h / 2)}" width="{fmt(w)}" height="{fmt(h)}"'
+        label = f'x="{x}" y="{top - 8}" text-anchor="middle" font-family="{MONO}" font-size="11" letter-spacing=".5"'
         signs.append(
             f'<path d="M{x} {top + 46}V{GROUND}" stroke="#c9d8d2" stroke-width="2.5"/>'
             f'<rect x="{x - 23}" y="{top}" width="46" height="46" rx="9" fill="#ffffff" stroke="#d6e1dd" stroke-width="1.5"/>'
             f'<image {image} filter="url(#mute)" opacity=".45"/>'
+            f'<text {label} fill="#b3c3bd">{year}</text>'
             f'<g opacity="0">{fade("0;0;1;1;0;0", (visit, visit + 0.3, hold_end, fade_end))}'
             f'<rect x="{x - 23}" y="{top}" width="46" height="46" rx="9" fill="#ffffff" stroke="{MINT}" stroke-width="2"/>'
-            f'<image {image}/></g>'
+            f'<image {image}/><text {label} fill="{LEAF}" font-weight="700">{year}</text></g>'
         )
 
     pack = timeline["pack"]
     laptop = (
-        f'<g opacity="0">{fade("0;0;1;1;0;0", (pack, pack + 0.15, pack + PACK_TIME * 0.72, pack + PACK_TIME * 0.82))}'
-        f'<animateMotion values="{per_frame(lambda f: f"{fmt(laptop_position(f)[0])},{fmt(laptop_position(f)[1])}")}" {duration}/>'
-        f'<path d="M-6 -4H6V3H-6Z" fill="#cfdcd7" stroke="{INK}" stroke-width="1.4"/><path d="M-8 3H8" stroke="{INK}" stroke-width="2" stroke-linecap="round"/></g>'
+        f'<g opacity="0">{fade("0;0;1;1;0;0", (0.3, 0.7, pack + PACK_TIME * 0.5, pack + PACK_TIME * 0.58))}'
+        f'<animateMotion values="{per_frame(lambda f: f"{fmt(f["hand"][0])},{fmt(f["hand"][1])}")}" calcMode="linear" {duration}/>'
+        f'<rect x="-7" y="-2.4" width="14" height="4.8" rx="1.2" fill="#cfdcd7" stroke="{INK}" stroke-width="1.4"/>'
+        f'<path d="M-5 0H5" stroke="{INK}" stroke-width=".8"/></g>'
     )
 
     suitcase_from = pack + PACK_TIME * 0.85
@@ -328,7 +367,7 @@ def render() -> str:
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title description">
   <title id="title">The road so far: from Hyderabad to Barcelona</title>
-  <desc id="description">A pictogram figure walks past the companies he worked for in Hyderabad, with the Charminar on the skyline, packs his laptop and a suitcase, flies to Barcelona and walks up to Otto Group one.O in front of the Sagrada Familia.</desc>
+  <desc id="description">A pictogram figure carrying a laptop walks past the companies he joined in Hyderabad, with the Charminar on the skyline, packs the laptop into his backpack, flies to Barcelona and walks up to Otto Group one.O in front of the completed Sagrada Familia.</desc>
   <defs>
     <filter id="mute"><feColorMatrix type="saturate" values="0"/></filter>
     {trail}
@@ -336,9 +375,9 @@ def render() -> str:
   </defs>
   <rect x="1" y="1" width="{WIDTH - 2}" height="{HEIGHT - 2}" rx="16" fill="{PAPER}" stroke="#dce5e2"/>
   <text x="32" y="36" font-family="{MONO}" font-size="11" fill="{MUTED}" letter-spacing="1.6">THE ROAD SO FAR</text>
-  {low_buildings(30, 160, 3)}{low_buildings(350, 470, 5)}{low_buildings(700, 760, 7)}{low_buildings(920, 975, 11)}
-  {charminar(255)}
-  {sagrada_familia(830)}
+  {hyderabad_city()}{barcelona_city()}
+  {charminar(232)}
+  {sagrada_familia(842)}
   <path d="M30 {GROUND + 0.5}H{WIDTH - 30}" stroke="#cbd9d4" stroke-width="1.5"/>
   <path d="M{AIRPORT_X - 6} {GROUND + 0.5}H530M680 {GROUND + 0.5}H{LAND_X + 14}" stroke="#9fb4ad" stroke-width="3" stroke-dasharray="7 5"/>
   <text x="200" y="{GROUND + 30}" text-anchor="middle" font-family="{MONO}" font-size="11" fill="{MUTED}" letter-spacing="3">HYDERABAD</text>
@@ -351,13 +390,6 @@ def render() -> str:
   {plane}
 </svg>
 """
-
-
-def laptop_position(frame) -> tuple[float, float]:
-    stage = frame["stage"]
-    if stage < 0.25:
-        return frame["x"] + 16, GROUND - 3
-    return frame["hand"]
 
 
 def main() -> None:

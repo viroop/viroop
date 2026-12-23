@@ -21,9 +21,9 @@ My little colleague walks my contribution calendar every day. Each month I shipp
 
 ## The road so far
 
-Years of automation delivery for global banking and healthcare teams in Hyderabad, then a flight to Barcelona to build AI agents and multi-cloud automation at Otto Group one.O.
+A decade of automation delivery for global Fortune 500 companies in Hyderabad, then a flight to Barcelona to begin an international career, building AI agents and multi-cloud automation at Otto Group one.O.
 
-<img src="assets/journey.svg" width="100%" alt="A pictogram figure walks past the companies he worked for in Hyderabad, with the Charminar on the skyline, packs his laptop and a suitcase, flies to Barcelona and arrives at Otto Group one.O in front of the Sagrada Familia">
+<img src="assets/journey.svg" width="100%" alt="Career journey: a pictogram figure carrying a laptop walks past the companies he joined in Hyderabad (2015, Wells Fargo 2017, Optum 2020, QuidelOrtho 2022, Providence 2023) under the Charminar, packs his laptop, flies to Barcelona and arrives at Otto Group one.O (2024) in front of the completed Sagrada Familia">
 
 <br>
 
@@ -36,8 +36,6 @@ I take work from a process map to production: RPA where rules are stable, AI age
 <br>
 
 ## Case files
-
-Selected projects, each with the problem, the solution and the result:
 
 <table>
   <tr>
