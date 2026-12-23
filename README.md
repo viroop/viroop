@@ -3,6 +3,7 @@
 <p align="center">
   <a href="https://www.linkedin.com/in/viroopramagiri/"><b>LinkedIn</b></a> &nbsp;·&nbsp;
   <a href="#case-files"><b>Case files</b></a> &nbsp;·&nbsp;
+  <a href="#on-stage"><b>On stage</b></a> &nbsp;·&nbsp;
   <a href="#the-toolbelt"><b>Toolbelt</b></a> &nbsp;·&nbsp;
   <a href="#receipts"><b>Receipts</b></a>
 </p>
@@ -11,7 +12,7 @@
 
 ## Deliveries in the past 12 months
 
-A live view of my public GitHub activity. Each month with contributions receives a delivery, and its active days fill in by intensity. The animation is regenerated daily from my contribution calendar.
+My little colleague walks my contribution calendar every day. Each month I shipped something gets a parcel, and its active days light up the moment it lands.
 
 <img src="assets/contributions-blast.svg" width="100%" alt="A pictogram figure walks along Viroop's GitHub contribution calendar, throws a parcel into each month with contributions, then ducks for cover as it explodes and fills the active days">
 
@@ -61,6 +62,33 @@ Selected projects, each with the problem, the solution and the result:
     <td><b>Up to ~$900 a month</b> saved per team.</td>
   </tr>
 </table>
+
+<br>
+
+## On stage
+
+I share what I build. Sessions at **[one.25](https://og2.me/one.25)** (September 2025) and **[one.26](https://og2.me/one.26)** (September 2026):
+
+<table>
+  <tr>
+    <th width="40%">Talk</th>
+    <th width="60%">What it's about</th>
+  </tr>
+  <tr>
+    <td><a href="https://sessionize.com/s/viroopramagiri/discovering-the-future-of-custom-ai-build-your-own/178848"><b>Discovering the Future of Custom AI: Build Your Own Agent</b></a></td>
+    <td>Over a hundred vendors means over a hundred invoice layouts. How to build an AI agent that extracts data from scanned invoices and works out image orientation.</td>
+  </tr>
+  <tr>
+    <td><a href="https://sessionize.com/s/viroopramagiri/fat-to-fit-in-30-seconds-turning-aws-cloud-waste-i/178849"><b>Fat to Fit in 30 Seconds: Turning AWS Cloud Waste into Cost Savings</b></a></td>
+    <td>Opening-hours automation for EC2, RDS and ECS, plus a GitHub Action that puts a savings report into every team's CI/CD pipeline in under 30 seconds.</td>
+  </tr>
+  <tr>
+    <td><a href="https://sessionize.com/s/viroopramagiri/small-talk-big-bill-a-practical-look-at-smarter-ai/178850"><b>Small Talk, Big Bill: A Practical Look at Smarter AI Routing</b></a></td>
+    <td>What does it cost when someone tells your AI "Hello"? Routing each request to the right model, or to no model at all, with guardrails, fallbacks and cost tracking.</td>
+  </tr>
+</table>
+
+<p align="right"><a href="https://sessionize.com/viroopramagiri/">Speaker profile on Sessionize →</a></p>
 
 <br>
 

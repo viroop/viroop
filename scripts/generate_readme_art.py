@@ -115,7 +115,7 @@ def hero() -> str:
   <text x="48" y="228" font-family="{SANS}" font-size="12.5" fill="#8fa7a0" letter-spacing=".6">RPA · CLOUD · DOCUMENT AI · AGENTS</text>
   <text x="48" y="249" font-family="{SANS}" font-size="12.5" fill="#8fa7a0" letter-spacing=".6">OTTO GROUP ONE.O · BARCELONA</text>
   <path d="M430 {height - 26}H{console_x - 8}" stroke="#2e434d" stroke-width="2" stroke-linecap="round"/>
-  <g transform="translate(488 {height - 27}) scale(1.6) translate(-488 {-(height - 27)})">{pictogram(488, height - 27, "#e8f0ed", DEEP, near_arm=(118, -12), far_arm=(-10, 18))}</g>
+  <g transform="translate(488 {height - 27}) scale(1.6) translate(-488 {-(height - 27)})">{pictogram(488, height - 27, "#e8f0ed", DEEP, near_arm=(100, 45), far_arm=(-10, 18))}</g>
   <g>
     <rect x="{console_x}" y="{console_y}" width="{console_width}" height="{len(lines) * line_gap + 62}" rx="12" fill="#101a1f" stroke="#2e434d"/>
     <circle cx="{console_x + 18}" cy="{console_y + 17}" r="4.5" fill="#ff6b5b"/><circle cx="{console_x + 33}" cy="{console_y + 17}" r="4.5" fill="#ffc94d"/><circle cx="{console_x + 48}" cy="{console_y + 17}" r="4.5" fill="#5fd3a6"/>
