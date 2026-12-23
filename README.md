@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/viroopramagiri/"><b>LinkedIn</b></a> &nbsp;·&nbsp;
+  <a href="#the-road-so-far"><b>Journey</b></a> &nbsp;·&nbsp;
   <a href="#case-files"><b>Case files</b></a> &nbsp;·&nbsp;
   <a href="#on-stage"><b>On stage</b></a> &nbsp;·&nbsp;
   <a href="#the-toolbelt"><b>Toolbelt</b></a> &nbsp;·&nbsp;
@@ -18,11 +19,19 @@ My little colleague walks my contribution calendar every day. Each month I shipp
 
 <br>
 
+## The road so far
+
+Years of automation delivery for global banking and healthcare teams in Hyderabad, then a flight to Barcelona to build AI agents and multi-cloud automation at Otto Group one.O.
+
+<img src="assets/journey.svg" width="100%" alt="A pictogram figure walks past the companies he worked for in Hyderabad, with the Charminar on the skyline, packs his laptop and a suitcase, flies to Barcelona and arrives at Otto Group one.O in front of the Sagrada Familia">
+
+<br>
+
 ## How I work
 
-I design automation end to end, from the first process map to AI agents running in production. I've automated back-office work for healthcare and banking teams at Fortune 500 companies such as Optum and Wells Fargo, and today I build AI agents, document intelligence and multi-cloud automation at Otto Group one.O. Every project follows the same five steps:
+I take work from a process map to production: RPA where rules are stable, AI agents where judgement is needed, and cloud pipelines to run them reliably at scale. No two projects are identical, but most move through these stages:
 
-<img src="assets/process.svg" width="100%" alt="Five steps: spot it, map it, build it with AI agents, bots and pipelines, ship it, hand it back">
+<img src="assets/process.svg" width="100%" alt="Five stages: spot it, map it, build it with AI agents, bots and pipelines, ship it with evals, guardrails and CI/CD, run it with observability">
 
 <br>
 
@@ -67,7 +76,7 @@ Selected projects, each with the problem, the solution and the result:
 
 ## On stage
 
-I share what I build. Sessions at **[one.25](https://og2.me/one.25)** (September 2025) and **[one.26](https://og2.me/one.26)** (September 2026):
+I share what I build. Talks I've given at Otto Group one.O's tech conferences:
 
 <table>
   <tr>
@@ -77,10 +86,6 @@ I share what I build. Sessions at **[one.25](https://og2.me/one.25)** (September
   <tr>
     <td><a href="https://sessionize.com/s/viroopramagiri/discovering-the-future-of-custom-ai-build-your-own/178848"><b>Discovering the Future of Custom AI: Build Your Own Agent</b></a></td>
     <td>Over a hundred vendors means over a hundred invoice layouts. How to build an AI agent that extracts data from scanned invoices and works out image orientation.</td>
-  </tr>
-  <tr>
-    <td><a href="https://sessionize.com/s/viroopramagiri/fat-to-fit-in-30-seconds-turning-aws-cloud-waste-i/178849"><b>Fat to Fit in 30 Seconds: Turning AWS Cloud Waste into Cost Savings</b></a></td>
-    <td>Opening-hours automation for EC2, RDS and ECS, plus a GitHub Action that puts a savings report into every team's CI/CD pipeline in under 30 seconds.</td>
   </tr>
   <tr>
     <td><a href="https://sessionize.com/s/viroopramagiri/small-talk-big-bill-a-practical-look-at-smarter-ai/178850"><b>Small Talk, Big Bill: A Practical Look at Smarter AI Routing</b></a></td>
@@ -94,7 +99,7 @@ I share what I build. Sessions at **[one.25](https://og2.me/one.25)** (September
 
 ## The toolbelt
 
-<img src="assets/toolbelt.svg" width="100%" alt="Toolbelt. AI and agents: GenAI, AI agents, RAG, MCP, Gemini, UiPath Agents, Document Understanding. Automation: UiPath, Blue Prism, Power Automate, n8n, SAP, OCR. Cloud: AWS Lambda, S3, ECR, Azure, Google Cloud, Docker. Delivery: Python, GitHub Actions, Terraform, AWS CDK, Azure DevOps, Jenkins.">
+<img src="assets/toolbelt.svg" width="100%" alt="Toolbelt. AI and agents: GenAI, AI agents, multi-agent systems, agentic loops, MCP, Gemini, UiPath Agents. LLMOps: RAG, vector databases, prompt engineering, fine-tuning, AI evals, guardrails, model routing, observability. Automation: UiPath, Blue Prism, Power Automate, n8n, SAP, Document Understanding, OCR. Cloud: AWS Lambda, S3, ECR, Azure, Google Cloud, Docker. Delivery: Python, GitHub Actions, Terraform, AWS CDK, Azure DevOps, Jenkins.">
 
 <br>
 
@@ -103,8 +108,6 @@ I share what I build. Sessions at **[one.25](https://og2.me/one.25)** (September
 **Certified:** [UiPath Advanced RPA Developer](https://credentials.uipath.com/d6825e20-59ec-409b-b2bb-721c72cd32e2) · [Blue Prism Accredited Developer](https://www.credly.com/badges/11be5fb6-00c8-49f2-8032-22c2aaba0f95) · [Google Cloud Skills Badges](https://www.cloudskillsboost.google/public_profiles/b61a33f0-9c1e-4c66-9e70-038d9555ab8f)
 
 **Recently learned:** [Model Context Protocol](https://www.linkedin.com/learning/certificates/2e2ddcfc25701fc1479a6fe29009c6185a982f925cf7618f7d9b0d308bc6e933) · [AI agents with n8n](https://www.linkedin.com/learning/certificates/af8cb3b6b8e0b554e692016abc05d941deeaf4dcc3fa42736d3e8abb845b5d56) · [Agentic AI with ChatGPT](https://www.linkedin.com/learning/certificates/6e61ac5403cda6a7edc313e7aa5a389490a8f4d2f56594b889c6b6f22b2a5a6c) · [Git](https://www.linkedin.com/learning/certificates/4b839beaaac5490bbd88be02dd014331ae268402af3d486d55e714b7dc620cc8)
-
-**Written:** [Getting started with UiPath Studio Web](https://www.linkedin.com/pulse/getting-started-uipath-studio-web-viroop-ramagiri-g16ze) · [Harness the power of UiPath PLM](https://www.linkedin.com/pulse/harness-power-uipath-plm-seamless-automation-viroop-ramagiri-0nnhf)
 
 **Said about me:**
 

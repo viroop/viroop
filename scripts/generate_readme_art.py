@@ -116,7 +116,7 @@ def hero() -> str:
   <text x="46" y="122" font-family="{SERIF}" font-size="44" fill="#ffffff">Viroop Ramagiri</text>
   <text x="48" y="160" font-family="{SANS}" font-size="16.5" fill="#cfe0da">I help enterprises scale with AI agents and</text>
   <text x="48" y="183" font-family="{SANS}" font-size="16.5" fill="#cfe0da">automation on AWS, Azure and Google Cloud.</text>
-  <text x="48" y="228" font-family="{SANS}" font-size="12.5" fill="#8fa7a0" letter-spacing=".6">AI AGENTS · GENAI · AUTOMATION · MULTI-CLOUD</text>
+  <text x="48" y="228" font-family="{SANS}" font-size="12.5" fill="#8fa7a0" letter-spacing=".6">AI AGENTS · RAG · LLMOPS · AUTOMATION · MULTI-CLOUD</text>
   <text x="48" y="249" font-family="{SANS}" font-size="12.5" fill="#8fa7a0" letter-spacing=".6">OTTO GROUP ONE.O · BARCELONA</text>
   <path d="M430 {height - 26}H{console_x - 8}" stroke="#2e434d" stroke-width="2" stroke-linecap="round"/>
   <g transform="translate(488 {height - 27}) scale(1.6) translate(-488 {-(height - 27)})">{pictogram(488, height - 27, "#e8f0ed", DEEP, near_arm=(100, 45), far_arm=(-10, 18))}</g>
@@ -141,8 +141,8 @@ def process() -> str:
         ("Spot it", "repetitive, rule-based work"),
         ("Map it", "every click, rule and exception"),
         ("Build it", "AI agents · bots · pipelines"),
-        ("Ship it", "AWS · Azure · CI/CD"),
-        ("Hand it back", "hours returned to the team"),
+        ("Ship it", "evals · guardrails · CI/CD"),
+        ("Run it", "observability · hours saved"),
     ]
     centers = [110 + index * 195 for index in range(len(steps))]
     track_y = 70
@@ -197,12 +197,13 @@ def process() -> str:
 def toolbelt() -> str:
     width = 1000
     groups = [
-        ("AI &amp; AGENTS", ["GenAI", "AI agents", "RAG", "MCP", "Gemini", "UiPath Agents", "Document Understanding"]),
-        ("AUTOMATION", ["UiPath", "Blue Prism", "Power Automate", "n8n", "SAP", "OCR"]),
+        ("AI &amp; AGENTS", ["GenAI", "AI agents", "Multi-agent", "Agentic loops", "MCP", "Gemini", "UiPath Agents"]),
+        ("LLMOPS", ["RAG", "Vector DBs", "Prompt engineering", "Fine-tuning", "AI evals", "Guardrails", "Model routing", "Observability"]),
+        ("AUTOMATION", ["UiPath", "Blue Prism", "Power Automate", "n8n", "SAP", "Document Understanding", "OCR"]),
         ("CLOUD", ["AWS Lambda", "S3 · ECR", "Azure", "Google Cloud", "Docker"]),
         ("DELIVERY", ["Python", "GitHub Actions", "Terraform", "AWS CDK", "Azure DevOps", "Jenkins"]),
     ]
-    column, chips, bottom = (width - 64) / 4, [], 0
+    column, chips, bottom = (width - 64) / len(groups), [], 0
     for index, (title, tools) in enumerate(groups):
         left = 32 + index * column
         chips.append(f'<text x="{fmt(left + 8)}" y="44" font-family="{MONO}" font-size="11" fill="{LEAF}" letter-spacing="1.6">{title}</text>')
@@ -218,7 +219,7 @@ def toolbelt() -> str:
             x += chip + 8
         bottom = max(bottom, y + 26)
     height = bottom + 28
-    dividers = "".join(f'<path d="M{fmt(32 + index * column)} 30V{height - 22}" stroke="#e3ebe8"/>' for index in range(1, 4))
+    dividers = "".join(f'<path d="M{fmt(32 + index * column)} 30V{height - 22}" stroke="#e3ebe8"/>' for index in range(1, len(groups)))
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title">
   <title id="title">Toolbelt: automation, cloud, intelligence and delivery tools</title>
   <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="16" fill="{PAPER}" stroke="#dce5e2"/>
