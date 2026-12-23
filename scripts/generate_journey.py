@@ -35,12 +35,25 @@ MONO = "ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
 SPEED = 60.0
 SIGN_X = [80, 155, 230, 305, 380]
 PACK_X, AIRPORT_X, LAND_X, OTTO_X = 425, 468, 735, 905
-PACK_TIME, FLIGHT_TIME = 1.6, 3.2
-CARRY = (14, 78)
-FLIGHT_PATH = (
-    f"M{AIRPORT_X + 12} {GROUND - 7}L506 {GROUND - 7}"
-    f"C548 {GROUND - 7} 548 128 604 128C660 128 660 {GROUND - 7} 702 {GROUND - 7}L{LAND_X} {GROUND - 7}"
-)
+PACK_TIME, FLIGHT_TIME = 2.0, 4.2
+CARRY = (8, 82)
+COMPANIES = [("Cognizant", ""), ("Wells Fargo", ""), ("Optum", "UnitedHealth Group"),
+             ("QuidelOrtho", "a J&amp;J company"), ("Providence", ""), ("Otto Group one.O", "")]
+
+# Take-off roll, rotation, climb, a banked turn at cruise, a long approach and a flare onto the runway.
+_G = GROUND - 7
+FLIGHT_START = (AIRPORT_X + 12, _G)
+FLIGHT_SEGMENTS = [
+    ((500, _G), (512, _G), (522, _G)),
+    ((536, _G), (546, _G - 6), (556, _G - 16)),
+    ((574, _G - 34), (582, 176), (604, 158)),
+    ((626, 140), (650, 128), (668, 140)),
+    ((684, 151), (690, 176), (702, 204)),
+    ((714, 232), (724, _G - 4), (740, _G)),
+    ((748, _G), (756, _G), (762, _G)),
+]
+FLIGHT_PATH = f"M{FLIGHT_START[0]} {FLIGHT_START[1]}" + "".join(
+    f"C{a[0]} {a[1]} {b[0]} {b[1]} {c[0]} {c[1]}" for a, b, c in FLIGHT_SEGMENTS)
 
 
 def fmt(value: float) -> str:
@@ -86,9 +99,9 @@ def plan():
     board = walks[-1].end + 0.1
     takeoff = board + 0.45
     touchdown = takeoff + FLIGHT_TIME
-    deplane = touchdown + 0.25
-    walks.append(Hold(deplane, LAND_X))
-    walks.append(fig.Walk(deplane + 0.3, LAND_X, OTTO_X - 20, SPEED))
+    deplane = touchdown + 0.3
+    walks.append(Hold(deplane, LAND_X + 10))
+    walks.append(fig.Walk(deplane + 0.3, LAND_X + 10, OTTO_X - 20, SPEED))
     visits.append(walks[-1].end + 0.1)
     hold_end = visits[-1] + 3.0
     fade_end = hold_end + 0.7
@@ -133,11 +146,13 @@ def animate_frames(timeline):
         swing = 26 * amount * math.sin(phase)
         near_arm, far_arm = (swing, 16 + 22 * amount), (-swing, 16 + 22 * amount)
         if stage < 0:
-            near_arm = (CARRY[0] + 4 * amount * math.sin(phase), CARRY[1])
+            near_arm = (CARRY[0] + 3 * amount * math.sin(phase), CARRY[1])
+            lean = 3.0
         elif stage <= 1:
-            lean = keyed(stage, [(0, 0), (0.35, -5), (0.6, 0), (1, 0)])
-            near_arm = (keyed(stage, [(0, CARRY[0]), (0.35, -150), (0.55, -150), (0.85, 0), (1, 0)]),
-                        keyed(stage, [(0, CARRY[1]), (0.35, 70), (0.55, 70), (0.85, 16), (1, 16)]))
+            # Close the lid (0-0.3), then lift the laptop over the shoulder into the backpack.
+            lean = keyed(stage, [(0, 3), (0.3, 3), (0.55, -5), (0.7, 0), (1, 0)])
+            near_arm = (keyed(stage, [(0, CARRY[0]), (0.3, CARRY[0]), (0.55, -150), (0.65, -150), (0.9, 0), (1, 0)]),
+                        keyed(stage, [(0, CARRY[1]), (0.3, CARRY[1]), (0.55, 70), (0.65, 70), (0.9, 16), (1, 16)]))
 
         near = fig.leg_points(*fig.gait(phase, amount, 17))
         far = fig.leg_points(*fig.gait(phase + math.pi, amount, -13))
@@ -256,11 +271,10 @@ def flight_points(samples=240):
     def cubic(p0, p1, p2, p3, t):
         return tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t * t * c + t ** 3 * d for a, b, c, d in zip(p0, p1, p2, p3))
 
-    g = GROUND - 7
-    points = [(AIRPORT_X + 12, g), (506, g)]
-    points += [cubic((506, g), (548, g), (548, 128), (604, 128), i / samples) for i in range(1, samples + 1)]
-    points += [cubic((604, 128), (660, 128), (660, g), (702, g), i / samples) for i in range(1, samples + 1)]
-    points.append((LAND_X, g))
+    points, start = [FLIGHT_START], FLIGHT_START
+    for a, b, c in FLIGHT_SEGMENTS:
+        points += [cubic(start, a, b, c, i / samples) for i in range(1, samples + 1)]
+        start = c
     return points
 
 
@@ -280,28 +294,45 @@ def render() -> str:
 
     signs = []
     entries = [*zip(HYDERABAD_LOGOS, SIGN_X), (OTTO_LOGO, OTTO_X)]
-    for (path, x), visit, year in zip(entries, timeline["visits"], JOINED):
+    for (path, x), visit, year, (name, note) in zip(entries, timeline["visits"], JOINED, COMPANIES):
         uri, aspect = logo_uri(path)
         w, h = (34, 34 / aspect) if aspect >= 1 else (34 * aspect, 34)
-        top = GROUND - 112
-        image = f'href="{uri}" x="{fmt(x - w / 2)}" y="{fmt(top + 23 - h / 2)}" width="{fmt(w)}" height="{fmt(h)}"'
-        label = f'x="{x}" y="{top - 8}" text-anchor="middle" font-family="{MONO}" font-size="11" letter-spacing=".5"'
+        cy = GROUND - 89
+        pop = key_times((visit, visit + 0.22, visit + 0.36, hold_end, fade_end), total)
+        label_w = 14 + 6.4 * max(len(name), len(note.replace("&amp;", "&")))
+        label_x = min(max(x, 24 + label_w / 2), WIDTH - 24 - label_w / 2)
+        label_h = 34 if note else 22
         signs.append(
-            f'<path d="M{x} {top + 46}V{GROUND}" stroke="#c9d8d2" stroke-width="2.5"/>'
-            f'<rect x="{x - 23}" y="{top}" width="46" height="46" rx="9" fill="#ffffff" stroke="#d6e1dd" stroke-width="1.5"/>'
-            f'<image {image} filter="url(#mute)" opacity=".45"/>'
-            f'<text {label} fill="#b3c3bd">{year}</text>'
-            f'<g opacity="0">{fade("0;0;1;1;0;0", (visit, visit + 0.3, hold_end, fade_end))}'
-            f'<rect x="{x - 23}" y="{top}" width="46" height="46" rx="9" fill="#ffffff" stroke="{MINT}" stroke-width="2"/>'
-            f'<image {image}/><text {label} fill="{LEAF}" font-weight="700">{year}</text></g>'
+            f'<g transform="translate({x} {cy})"><g opacity="0">'
+            f'<animate attributeName="opacity" values="0;0;1;1;1;0;0" keyTimes="{pop}" {duration}/>'
+            f'<animateTransform attributeName="transform" type="scale" values=".2;.2;1.12;1;1;1;1" keyTimes="{pop}" {duration}/>'
+            f'<path d="M0 23V89" stroke="#c9d8d2" stroke-width="2.5"/>'
+            f'<rect x="-23" y="-23" width="46" height="46" rx="9" fill="#ffffff" stroke="{MINT}" stroke-width="2"/>'
+            f'<image href="{uri}" x="{fmt(-w / 2)}" y="{fmt(-h / 2)}" width="{fmt(w)}" height="{fmt(h)}"/>'
+            f'<text y="-31" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="700" letter-spacing=".5" fill="{LEAF}">{year}</text>'
+            f'</g></g>'
+            f'<g opacity="0">{fade("0;0;1;1;0;0", (visit + 0.15, visit + 0.45, visit + 2.4, visit + 2.9))}'
+            f'<rect x="{fmt(label_x - label_w / 2)}" y="{cy - 48 - label_h}" width="{fmt(label_w)}" height="{label_h}" rx="6" fill="{INK}"/>'
+            f'<text x="{fmt(label_x)}" y="{cy - 33 - label_h}" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" fill="#ffffff">{name}</text>'
+            + (f'<text x="{fmt(label_x)}" y="{cy - 20 - label_h}" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" fill="#bcd3cb">{note}</text>' if note else "")
+            + '</g>'
         )
 
     pack = timeline["pack"]
+    lid = key_times((pack, pack + PACK_TIME * 0.28), total)
+    tip = key_times((pack + PACK_TIME * 0.3, pack + PACK_TIME * 0.5), total)
+    # An open laptop resting on the forearm, hinge at the far end, screen facing him.
     laptop = (
-        f'<g opacity="0">{fade("0;0;1;1;0;0", (0.3, 0.7, pack + PACK_TIME * 0.5, pack + PACK_TIME * 0.58))}'
+        f'<g opacity="0">{fade("0;0;1;1;0;0", (0.3, 0.7, pack + PACK_TIME * 0.52, pack + PACK_TIME * 0.6))}'
         f'<animateMotion values="{per_frame(lambda f: f"{fmt(f["hand"][0])},{fmt(f["hand"][1])}")}" calcMode="linear" {duration}/>'
-        f'<rect x="-7" y="-2.4" width="14" height="4.8" rx="1.2" fill="#cfdcd7" stroke="{INK}" stroke-width="1.4"/>'
-        f'<path d="M-5 0H5" stroke="{INK}" stroke-width=".8"/></g>'
+        f'<g><animateTransform attributeName="transform" type="rotate" values="0;0;-80;-80" keyTimes="{tip}" {duration}/>'
+        f'<rect x="-12" y="0.4" width="22" height="3" rx="1.2" fill="#b9c6cc" stroke="{INK}" stroke-width="1.1"/>'
+        f'<path d="M-9 1.8H6" stroke="#8a9aa1" stroke-width=".8" stroke-dasharray="1.4 1"/>'
+        f'<g transform="translate(10 0.6)"><g><animateTransform attributeName="transform" type="rotate" values="104;104;0;0" keyTimes="{lid}" {duration}/>'
+        f'<rect x="-22" y="-2.8" width="22" height="2.8" rx="1" fill="#b9c6cc" stroke="{INK}" stroke-width="1.1"/>'
+        f'<rect x="-20.5" y="-.2" width="19" height="1.6" fill="#8fe3c6"/>'
+        f'<path d="M-18 1.2H-6" stroke="#ffffff" stroke-width=".6" opacity=".8"/></g></g>'
+        f'</g></g>'
     )
 
     suitcase_from = pack + PACK_TIME * 0.85
@@ -317,21 +348,32 @@ def render() -> str:
     takeoff, touchdown = timeline["takeoff"], timeline["touchdown"]
     points = flight_points()
     length = path_length(points)
+    per_segment = 240
+    cumulative = [0.0]
+    for a, b in zip(points, points[1:]):
+        cumulative.append(cumulative[-1] + math.dist(a, b))
+    lift_off = cumulative[per_segment] / length
+    landed = cumulative[6 * per_segment] / length
+    roll_end, flare_end = takeoff + 0.9, touchdown - 0.55
     plane = (
         f'<g opacity="0">{fade("0;0;1;1;0;0", (timeline["board"], timeline["board"] + 0.3, touchdown + 0.1, touchdown + 0.4))}'
-        f'<animateMotion path="{FLIGHT_PATH}" rotate="auto" keyPoints="0;0;1;1" keyTimes="{key_times((takeoff, touchdown), total)}" '
-        f'calcMode="spline" keySplines="0 0 1 1;.5 0 .5 1;0 0 1 1" {duration}/>'
+        f'<animateMotion path="{FLIGHT_PATH}" rotate="auto" keyPoints="0;0;{lift_off:.4f};{landed:.4f};1;1" '
+        f'keyTimes="{key_times((takeoff, roll_end, flare_end, touchdown), total)}" '
+        f'calcMode="spline" keySplines="0 0 1 1;.6 0 1 1;.3 .1 .7 .9;0 0 .4 1;0 0 1 1" {duration}/>'
         f'<g transform="translate(0 -3)" fill="{INK}">'
-        f'<path d="M-17 0Q-17 -4 -12 -4H12Q19 -4 20 0Q19 4 12 4H-12Q-17 4 -17 0Z"/>'
-        f'<path d="M-2 -3L-9 -16H-4L7 -3Z"/><path d="M-2 3L-9 16H-4L7 3Z"/>'
-        f'<path d="M-16 -3L-20 -11H-16L-11 -3Z"/>'
-        f'<path d="M14 -1.5H17" stroke="{PAPER}" stroke-width="1.6"/></g></g>'
+        f'<path d="M-18 0Q-18 -4.5 -12 -4.5H11Q19 -4.5 21 0Q19 4.5 11 4.5H-12Q-18 4.5 -18 0Z"/>'
+        f'<path d="M-3 -2L-11 -15H-5L8 -2Z"/><path d="M-3 2L-11 15H-5L8 2Z" opacity=".55"/>'
+        f'<path d="M-16 -3L-21 -12H-16L-10 -3Z"/>'
+        f'<path d="M-8 -1.5H12" stroke="{PAPER}" stroke-width="1.2" stroke-dasharray="1.6 1.6"/>'
+        f'<path d="M15 -1.8H18" stroke="{PAPER}" stroke-width="1.6"/></g></g>'
     )
+    offsets = ";".join(fmt(length * (1 - p)) for p in (0, 0, lift_off, landed, 1, 1, 0))
     trail = (
         f'<mask id="reveal" maskUnits="userSpaceOnUse"><path d="{FLIGHT_PATH}" fill="none" stroke="#ffffff" stroke-width="6" '
         f'stroke-dasharray="{fmt(length)}" stroke-dashoffset="{fmt(length)}">'
-        f'<animate attributeName="stroke-dashoffset" values="{fmt(length)};{fmt(length)};0;0;{fmt(length)}" '
-        f'keyTimes="{key_times((takeoff, touchdown, fade_end), total)}" calcMode="spline" keySplines="0 0 1 1;.5 0 .5 1;0 0 1 1;0 0 1 1" {duration}/></path></mask>'
+        f'<animate attributeName="stroke-dashoffset" values="{offsets}" '
+        f'keyTimes="{key_times((takeoff, roll_end, flare_end, touchdown, fade_end), total)}" calcMode="spline" '
+        f'keySplines="0 0 1 1;.6 0 1 1;.3 .1 .7 .9;0 0 .4 1;0 0 1 1;0 0 1 1" {duration}/></path></mask>'
     )
 
     pack_svg = (

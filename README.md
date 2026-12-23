@@ -23,7 +23,7 @@ My little colleague walks my contribution calendar every day. Each month I shipp
 
 A decade of automation delivery for global Fortune 500 companies in Hyderabad, then a flight to Barcelona to begin an international career, building AI agents and multi-cloud automation at Otto Group one.O.
 
-<img src="assets/journey.svg" width="100%" alt="Career journey: a pictogram figure carrying a laptop walks past the companies he joined in Hyderabad (2015, Wells Fargo 2017, Optum 2020, QuidelOrtho 2022, Providence 2023) under the Charminar, packs his laptop, flies to Barcelona and arrives at Otto Group one.O (2024) in front of the completed Sagrada Familia">
+<img src="assets/journey.svg" width="100%" alt="Career journey: a pictogram figure walks with an open laptop past each company as it appears in Hyderabad under the Charminar (Cognizant 2015, Wells Fargo 2017, Optum 2020, QuidelOrtho 2022, Providence 2023), closes and packs the laptop, flies to Barcelona and arrives at Otto Group one.O (2024) in front of the completed Sagrada Familia">
 
 <br>
 
