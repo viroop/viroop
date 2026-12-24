@@ -77,6 +77,7 @@ def hero() -> str:
     ]
     reset_start, reset_end = cycle - 1.6, cycle - 1.0
     console_x, console_y, console_width, line_gap, char = 560, 46, 410, 21, 7.4
+    figure_x = 523
     text_x = console_x + 18
     row = lambda index: console_y + 46 + index * line_gap
     clips, texts, cursor, clock = [], [], [(0.0, text_x, row(0))], 1.0
@@ -119,7 +120,7 @@ def hero() -> str:
   <text x="48" y="228" font-family="{SANS}" font-size="12.5" fill="#8fa7a0" letter-spacing=".6">AI AGENTS · RAG · LLMOPS · AUTOMATION · MULTI-CLOUD</text>
   <text x="48" y="249" font-family="{SANS}" font-size="12.5" fill="#8fa7a0" letter-spacing=".6">OTTO GROUP ONE.O · BARCELONA</text>
   <path d="M430 {height - 26}H{console_x - 8}" stroke="#2e434d" stroke-width="2" stroke-linecap="round"/>
-  <g transform="translate(488 {height - 27}) scale(1.6) translate(-488 {-(height - 27)})">{pictogram(488, height - 27, "#e8f0ed", DEEP, near_arm=(100, 45), far_arm=(-10, 18))}</g>
+  <g transform="translate({figure_x} {height - 27}) scale(1.6) translate(-{figure_x} {-(height - 27)})">{pictogram(figure_x, height - 27, "#e8f0ed", DEEP, near_arm=(100, 45), far_arm=(-10, 18))}</g>
   <g>
     <rect x="{console_x}" y="{console_y}" width="{console_width}" height="{len(lines) * line_gap + 62}" rx="12" fill="#101a1f" stroke="#2e434d"/>
     <circle cx="{console_x + 18}" cy="{console_y + 17}" r="4.5" fill="#ff6b5b"/><circle cx="{console_x + 33}" cy="{console_y + 17}" r="4.5" fill="#ffc94d"/><circle cx="{console_x + 48}" cy="{console_y + 17}" r="4.5" fill="#5fd3a6"/>
@@ -203,27 +204,27 @@ def toolbelt() -> str:
         ("CLOUD", ["AWS Lambda", "S3 · ECR", "Azure", "Google Cloud", "Docker"]),
         ("DELIVERY", ["Python", "GitHub Actions", "Terraform", "AWS CDK", "Azure DevOps", "Jenkins"]),
     ]
-    column, chips, bottom = (width - 64) / len(groups), [], 0
-    for index, (title, tools) in enumerate(groups):
-        left = 32 + index * column
-        chips.append(f'<text x="{fmt(left + 8)}" y="44" font-family="{MONO}" font-size="11" fill="{LEAF}" letter-spacing="1.6">{title}</text>')
-        x, y = left + 8, 60
+    chips, y = [], 18
+    chip_start, chip_end, row_height = 185, width - 32, 31
+    for title, tools in groups:
+        chips.append(f'<text x="32" y="{y + 16}" font-family="{MONO}" font-size="11" fill="{LEAF}" letter-spacing="1.6">{title}</text>')
+        x = chip_start
         for tool in tools:
             chip = 18 + len(tool) * 6.9
-            if x + chip > left + column - 12:
-                x, y = left + 8, y + 34
+            if chip > chip_end - chip_start:
+                raise ValueError(f"Tool name is too wide: {tool}")
+            if x + chip > chip_end:
+                x, y = chip_start, y + row_height
             chips.append(
-                f'<rect x="{fmt(x)}" y="{y}" width="{fmt(chip)}" height="26" rx="13" fill="#ffffff" stroke="#cfdcd7"/>'
-                f'<text x="{fmt(x + chip / 2)}" y="{y + 17.5}" text-anchor="middle" font-family="{SANS}" font-size="12" fill="#22343d">{tool}</text>'
+                f'<rect x="{fmt(x)}" y="{y}" width="{fmt(chip)}" height="24" rx="12" fill="#ffffff" stroke="#cfdcd7"/>'
+                f'<text x="{fmt(x + chip / 2)}" y="{y + 16.5}" text-anchor="middle" font-family="{SANS}" font-size="12" fill="#22343d">{tool}</text>'
             )
-            x += chip + 8
-        bottom = max(bottom, y + 26)
-    height = bottom + 28
-    dividers = "".join(f'<path d="M{fmt(32 + index * column)} 30V{height - 22}" stroke="#e3ebe8"/>' for index in range(1, len(groups)))
+            x += chip + 6
+        y += row_height
+    height = y + 11
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title">
   <title id="title">Toolbelt: automation, cloud, intelligence and delivery tools</title>
   <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="16" fill="{PAPER}" stroke="#dce5e2"/>
-  {dividers}
   {"".join(chips)}
 </svg>
 """

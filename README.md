@@ -23,7 +23,14 @@ My little colleague walks my contribution calendar every day. Each month I shipp
 
 A decade of automation delivery for global Fortune 500 companies in Hyderabad, then a flight to Barcelona to begin an international career, building AI agents and multi-cloud automation at Otto Group one.O.
 
-<img src="assets/journey.svg" width="100%" alt="Career journey: a pictogram figure walks with an open laptop past each company as it appears in Hyderabad under the Charminar (Cognizant 2015, Wells Fargo 2017, Optum 2020, QuidelOrtho 2022, Providence 2023), closes and packs the laptop, flies to Barcelona and arrives at Otto Group one.O (2024) in front of the completed Sagrada Familia">
+<img src="assets/journey.svg" width="100%" alt="An illustrated career journey from graduation in 2014 through five companies in Hyderabad, followed by a flight to Otto Group one.O in Barcelona.">
+
+- **Cognizant:** I discovered automation while building for web, Windows and mainframe applications with Java and .NET.
+- **Wells Fargo:** Brexit reconciliation introduced complex banking workflows; Blue Prism and UiPath took me into RPA. A 2019 data-centre outage taught me the value of disaster recovery and business continuity. During COVID, I led a team supporting relief automation that processed over 350,000 transactions in four weeks.
+- **Optum:** I built and led an RPA DevOps team supporting more than 120 live automations, including work in healthcare and pharmacy.
+- **QuidelOrtho:** I led intelligent automation initiatives using Document Understanding, AI Center and human review.
+- **Providence:** I led legacy healthcare document extraction and archival work as hospitals merged.
+- **Otto Group one.O (2024–present):** In Barcelona, I build on those foundations with AI agents, skills, document intelligence and multi-cloud automation across AWS and Google Cloud.
 
 <br>
 
