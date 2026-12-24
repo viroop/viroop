@@ -93,8 +93,14 @@ source documents or personal details merely because they informed the work.
   follow the purpose of the current composition, not a universal density rule.
 - Avoid accidental adjacency, repeated silhouettes, disproportionate supporting
   objects, and objects that obscure the intended focal point.
-- Keep information layouts compact and grouped. Do not allocate a tall column
-  to every category when aligned rows would be clearer and smaller.
+- Keep information layouts compact and grouped. Choose rows or columns for the
+  content and preserve an approved layout when refining its spacing.
+- Within each group, arrange short labels side by side where they fit; reorder
+  items deliberately to reduce empty rows and excess height without obscuring
+  meaningful relationships. Keep related items together and retain separate
+  labels when they represent distinct things.
+- Balance density with legibility: maintain breathing room around text and
+  between items, rather than shrinking text or crowding chips to fill every gap.
 
 Do not redraw an approved environment because a local spacing adjustment is
 needed. Change the smallest coherent part that solves the actual complaint.
@@ -167,7 +173,7 @@ Translate qualitative requirements into observable checks, for example:
 | Readable story | Check every card's text bounds, dwell and contrast |
 | Continuous requested composition | Check visible gaps and crops across the viewport |
 | Correct event reveal | Inspect before, at and after the triggering event |
-| Compact information | Measure resulting height and check label fit |
+| Compact information | Check short labels share rows where practical, and measure height and label fit |
 | Seamless loop | Watch the final hold, reset and first action together |
 
 Derive thresholds from the project's composition; do not reuse arbitrary numbers
