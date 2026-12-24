@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render assets/contributions-blast.svg.
+"""Render assets/contributions.svg.
 
 A pictogram-style figure with a backpack walks along the contribution calendar
 and stops short of every month that has public contributions. He bowls a
@@ -36,7 +36,7 @@ from generate_contributions import (
     snap,
 )
 
-OUTPUT = Path(__file__).resolve().parent.parent / "assets" / "contributions-blast.svg"
+OUTPUT = Path(__file__).resolve().parent.parent / "assets" / "contributions.svg"
 MONTH_NAMES = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
 INK = "#1f2d35"
@@ -624,7 +624,7 @@ def render(days: list[Day]) -> str:
     newline = "\n    "
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="360" viewBox="0 0 {width} 360" role="img" aria-labelledby="title description">
   <title id="title">Blast through the backlog</title>
-  <desc id="description">A stick figure bowls a parcel into every month with public contributions, turns and sprints away, and braces on his knees as it explodes and fills the month's active days. Then he gets up and moves on.</desc>
+  <desc id="description">A stick figure bowls a parcel into every month with GitHub contributions visible on the public profile, turns and sprints away, and braces on his knees as it explodes and fills the month's active days. Then he gets up and moves on.</desc>
   <defs>
     <linearGradient id="card" x2="1" y2="1"><stop stop-color="#fbfcfb"/><stop offset="1" stop-color="#eef3f1"/></linearGradient>
     <radialGradient id="flash"><stop stop-color="#fffbe6"/><stop offset=".35" stop-color="#ffd66b" stop-opacity=".95"/><stop offset=".7" stop-color="#ff8a3d" stop-opacity=".45"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
@@ -632,7 +632,7 @@ def render(days: list[Day]) -> str:
   </defs>
   <rect x="1" y="1" width="{width - 2}" height="358" rx="16" fill="url(#card)" stroke="#dce5e2"/>
   <text x="32" y="38" fill="#22343d" font-family="Georgia,'Times New Roman',serif" font-size="22">Blast through the backlog</text>
-  <text x="33" y="58" fill="#7d918c" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.4">PUBLIC GITHUB ACTIVITY</text>
+  <text x="33" y="58" fill="#7d918c" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.4">PUBLIC PROFILE ACTIVITY · UPDATED DAILY</text>
   <text x="{width - 32}" y="38" text-anchor="end" fill="#22343d" font-family="Georgia,'Times New Roman',serif" font-size="22">{contributions}</text>
   <text x="{width - 32}" y="58" text-anchor="end" fill="#7d918c" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.4">CONTRIBUTIONS IN THE PAST 12 MONTHS</text>
   <g>

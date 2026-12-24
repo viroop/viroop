@@ -139,11 +139,11 @@ def hero() -> str:
 def process() -> str:
     width, height, cycle = 1000, 230, 11.0
     steps = [
-        ("Spot it", "repetitive, rule-based work"),
-        ("Map it", "every click, rule and exception"),
-        ("Build it", "AI agents · bots · pipelines"),
-        ("Ship it", "evals · guardrails · CI/CD"),
-        ("Run it", "observability · hours saved"),
+        ("Discover", "customer challenges"),
+        ("Design", "processes · data · risks"),
+        ("Build", "agents · bots · cloud"),
+        ("Validate", "evals · guardrails · tests"),
+        ("Deploy &amp; learn", "release · monitor · improve"),
     ]
     centers = [110 + index * 195 for index in range(len(steps))]
     track_y = 70
@@ -180,10 +180,10 @@ def process() -> str:
             f'<text x="{center - 68}" y="{track_y + 100}" font-family="{SANS}" font-size="11" fill="#7d918c">{detail}</text>'
         )
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title description">
-  <title id="title">How a task leaves your to-do list</title>
-  <desc id="description">A parcel travels along a track through five stops: spot it, map it, bot it, ship it, hand it back.</desc>
+  <title id="title">From customer challenge to lasting impact</title>
+  <desc id="description">A parcel travels through discovery, design, building, validation, and deployment with ongoing improvement.</desc>
   <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="16" fill="{PAPER}" stroke="#dce5e2"/>
-  <text x="32" y="36" font-family="{MONO}" font-size="11" fill="#7d918c" letter-spacing="1.6">HOW A TASK LEAVES YOUR TO-DO LIST</text>
+  <text x="32" y="36" font-family="{MONO}" font-size="11" fill="#7d918c" letter-spacing="1.6">FROM CUSTOMER CHALLENGE TO LASTING IMPACT</text>
   <path d="M40 {track_y}H{width - 40}" stroke="#dce5e2" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>
   {"".join(nodes)}
   <g opacity="0">
@@ -198,33 +198,35 @@ def process() -> str:
 def toolbelt() -> str:
     width = 1000
     groups = [
-        ("AI &amp; AGENTS", ["GenAI", "AI agents", "Multi-agent", "Agentic loops", "MCP", "Gemini", "UiPath Agents"]),
-        ("LLMOPS", ["RAG", "Vector DBs", "Prompt engineering", "Fine-tuning", "AI evals", "Guardrails", "Model routing", "Observability"]),
-        ("AUTOMATION", ["UiPath", "Blue Prism", "Power Automate", "n8n", "SAP", "Document Understanding", "OCR"]),
-        ("CLOUD", ["AWS Lambda", "S3 · ECR", "Azure", "Google Cloud", "Docker"]),
-        ("DELIVERY", ["Python", "GitHub Actions", "Terraform", "AWS CDK", "Azure DevOps", "Jenkins"]),
+        ("INTELLIGENCE", ["GenAI", "RAG", "MCP", "Agentic systems", "Vector DBs", "Prompt engineering"]),
+        ("AI OPERATIONS", ["Fine-tuning", "AI evals", "Guardrails", "Model routing", "Observability"]),
+        ("AUTOMATION", ["UiPath", "Blue Prism", "Power Automate", "n8n", "SAP", "OCR", "Document Understanding"]),
+        ("CLOUD", ["AWS", "Azure", "Google Cloud", "Lambda", "S3", "ECR", "EC2", "SQS", "SNS", "VPC"]),
+        ("DELIVERY", ["Python", "Jenkins", "Terraform", "AWS CDK", "GitHub Actions", "Azure DevOps", "Docker"]),
     ]
-    chips, y = [], 18
-    chip_start, chip_end, row_height = 185, width - 32, 31
-    for title, tools in groups:
-        chips.append(f'<text x="32" y="{y + 16}" font-family="{MONO}" font-size="11" fill="{LEAF}" letter-spacing="1.6">{title}</text>')
-        x = chip_start
+    column, chips, bottom = (width - 64) / len(groups), [], 0
+    for index, (title, tools) in enumerate(groups):
+        left = 32 + index * column
+        chips.append(f'<text x="{fmt(left + 8)}" y="44" font-family="{MONO}" font-size="11" fill="{LEAF}" letter-spacing="1.6">{title}</text>')
+        x, y = left + 8, 60
         for tool in tools:
-            chip = 18 + len(tool) * 6.9
-            if chip > chip_end - chip_start:
+            chip = 18 + len(tool) * 6.6
+            if chip > column - 20:
                 raise ValueError(f"Tool name is too wide: {tool}")
-            if x + chip > chip_end:
-                x, y = chip_start, y + row_height
+            if x + chip > left + column - 12:
+                x, y = left + 8, y + 34
             chips.append(
-                f'<rect x="{fmt(x)}" y="{y}" width="{fmt(chip)}" height="24" rx="12" fill="#ffffff" stroke="#cfdcd7"/>'
-                f'<text x="{fmt(x + chip / 2)}" y="{y + 16.5}" text-anchor="middle" font-family="{SANS}" font-size="12" fill="#22343d">{tool}</text>'
+                f'<rect x="{fmt(x)}" y="{y}" width="{fmt(chip)}" height="26" rx="13" fill="#ffffff" stroke="#cfdcd7"/>'
+                f'<text x="{fmt(x + chip / 2)}" y="{y + 17.5}" text-anchor="middle" font-family="{SANS}" font-size="12" fill="#22343d">{tool}</text>'
             )
-            x += chip + 6
-        y += row_height
-    height = y + 11
+            x += chip + 8
+        bottom = max(bottom, y + 26)
+    height = bottom + 28
+    dividers = "".join(f'<path d="M{fmt(32 + index * column)} 30V{height - 22}" stroke="#e3ebe8"/>' for index in range(1, len(groups)))
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title">
   <title id="title">Toolbelt: automation, cloud, intelligence and delivery tools</title>
   <rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="16" fill="{PAPER}" stroke="#dce5e2"/>
+  {dividers}
   {"".join(chips)}
 </svg>
 """

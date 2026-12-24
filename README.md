@@ -13,9 +13,9 @@
 
 ## Shipped, month by month
 
-My little colleague walks my contribution calendar every day. Each month I shipped something gets a parcel, and its active days light up the moment it lands.
+My little colleague walks my GitHub contribution calendar. Each active month gets a parcel, and its days light up when it lands. The calendar reflects activity visible on my public profile and is refreshed daily.
 
-<img src="assets/contributions-blast.svg" width="100%" alt="A pictogram figure walks along Viroop's GitHub contribution calendar, throws a parcel into each month with contributions, then ducks for cover as it explodes and fills the active days">
+<img src="assets/contributions.svg" width="100%" alt="A pictogram figure walks along Viroop's GitHub contribution calendar, throws a parcel into each month with contributions, then ducks for cover as it explodes and fills the active days">
 
 <br>
 
@@ -25,20 +25,13 @@ A decade of automation delivery for global Fortune 500 companies in Hyderabad, t
 
 <img src="assets/journey.svg" width="100%" alt="An illustrated career journey from graduation in 2014 through five companies in Hyderabad, followed by a flight to Otto Group one.O in Barcelona.">
 
-- **Cognizant:** I discovered automation while building for web, Windows and mainframe applications with Java and .NET.
-- **Wells Fargo:** Brexit reconciliation introduced complex banking workflows; Blue Prism and UiPath took me into RPA. A 2019 data-centre outage taught me the value of disaster recovery and business continuity. During COVID, I led a team supporting relief automation that processed over 350,000 transactions in four weeks.
-- **Optum:** I built and led an RPA DevOps team supporting more than 120 live automations, including work in healthcare and pharmacy.
-- **QuidelOrtho:** I led intelligent automation initiatives using Document Understanding, AI Center and human review.
-- **Providence:** I led legacy healthcare document extraction and archival work as hospitals merged.
-- **Otto Group one.O (2024–present):** In Barcelona, I build on those foundations with AI agents, skills, document intelligence and multi-cloud automation across AWS and Google Cloud.
-
 <br>
 
 ## How I work
 
-I take work from a process map to production: RPA where rules are stable, AI agents where judgement is needed, and cloud pipelines to run them reliably at scale. No two projects are identical, but most move through these stages:
+I empower customers by turning their challenges into practical solutions. Together, we find the opportunity, bring the right mix of AI, automation and cloud to life, and keep improving the result after launch.
 
-<img src="assets/process.svg" width="100%" alt="Five stages: spot it, map it, build it with AI agents, bots and pipelines, ship it with evals, guardrails and CI/CD, run it with observability">
+<img src="assets/process.svg" width="100%" alt="From customer challenge to lasting impact: discover the challenge, design around processes, data and risks, build with agents, bots and cloud, validate with evaluations, guardrails and tests, then deploy, monitor and improve.">
 
 <br>
 
@@ -104,7 +97,7 @@ I share what I build. Talks I've given at Otto Group one.O's tech conferences:
 
 ## The toolbelt
 
-<img src="assets/toolbelt.svg" width="100%" alt="Toolbelt. AI and agents: GenAI, AI agents, multi-agent systems, agentic loops, MCP, Gemini, UiPath Agents. LLMOps: RAG, vector databases, prompt engineering, fine-tuning, AI evals, guardrails, model routing, observability. Automation: UiPath, Blue Prism, Power Automate, n8n, SAP, Document Understanding, OCR. Cloud: AWS Lambda, S3, ECR, Azure, Google Cloud, Docker. Delivery: Python, GitHub Actions, Terraform, AWS CDK, Azure DevOps, Jenkins.">
+<img src="assets/toolbelt.svg" width="100%" alt="Toolbelt. Intelligence: GenAI, RAG, MCP, agentic systems, vector databases and prompt engineering. AI operations: fine-tuning, evaluations, guardrails, model routing and observability. Automation: UiPath, Blue Prism, Power Automate, n8n, SAP, OCR and Document Understanding. Cloud: AWS, Azure, Google Cloud, Lambda, S3, ECR, EC2, SQS, SNS and VPC. Delivery: Python, Jenkins, Terraform, AWS CDK, GitHub Actions, Azure DevOps and Docker.">
 
 <br>
 
@@ -112,7 +105,7 @@ I share what I build. Talks I've given at Otto Group one.O's tech conferences:
 
 **Certified:** [UiPath Advanced RPA Developer](https://credentials.uipath.com/d6825e20-59ec-409b-b2bb-721c72cd32e2) · [Blue Prism Accredited Developer](https://www.credly.com/badges/11be5fb6-00c8-49f2-8032-22c2aaba0f95) · [Google Cloud Skills Badges](https://www.cloudskillsboost.google/public_profiles/b61a33f0-9c1e-4c66-9e70-038d9555ab8f)
 
-**Recently learned:** [Model Context Protocol](https://www.linkedin.com/learning/certificates/2e2ddcfc25701fc1479a6fe29009c6185a982f925cf7618f7d9b0d308bc6e933) · [AI agents with n8n](https://www.linkedin.com/learning/certificates/af8cb3b6b8e0b554e692016abc05d941deeaf4dcc3fa42736d3e8abb845b5d56) · [Agentic AI with ChatGPT](https://www.linkedin.com/learning/certificates/6e61ac5403cda6a7edc313e7aa5a389490a8f4d2f56594b889c6b6f22b2a5a6c) · [Git](https://www.linkedin.com/learning/certificates/4b839beaaac5490bbd88be02dd014331ae268402af3d486d55e714b7dc620cc8)
+**Recent learning:** Claude Code: Designing Multi-Model AI Systems (Jul 2026) · Spec-Driven Development with GitHub Spec Kit (Jun 2026) · LLM Evaluations and Grounding Techniques (Jun 2026) — [LinkedIn credentials](https://www.linkedin.com/in/viroopramagiri/details/certifications/)
 
 **Said about me:**
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render assets/contributions.svg.
+"""Render the optional classic animation in assets/contributions-classic.svg.
 
 A stick figure walks across the public GitHub contribution calendar with a sack
 over his shoulder and tosses boxes onto every active day. Each day receives one
@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 USER = "viroop"
-OUTPUT = Path(__file__).resolve().parent.parent / "assets" / "contributions.svg"
+OUTPUT = Path(__file__).resolve().parent.parent / "assets" / "contributions-classic.svg"
 
 FPS = 24
 CELL, PITCH = 10, 14
