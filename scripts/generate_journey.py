@@ -888,7 +888,7 @@ def render() -> str:
 
     # Story cards with a year ruler.
     flight_card = Milestone("flight", 0, 0, "2024 · HYDERABAD → BARCELONA", FLIGHT_CARD_TITLE,
-                            f"≈{distance_km(HYDERABAD_LATLON, BARCELONA_LATLON):,.0f} km from Hyderabad to Barcelona: a new country, a new chapter.", "plane", 2024)
+                            "From Hyderabad to Barcelona: a new country, a new chapter.", "plane", 2024)
     cards = [(GRADUATION, 0.3)] + [(stop, arrival - 0.6) for stop, arrival, _ in timeline["stops"][:-1]] + [(flight_card, pack)] + [(OTTO, timeline["stops"][-1][1] - 0.8)]
     card_svg = []
     for index, (stop, start) in enumerate(cards):

@@ -1,7 +1,6 @@
 <img src="assets/hero.svg" width="100%" alt="Viroop Ramagiri: I help enterprises scale with AI agents and automation on AWS, Azure and Google Cloud. A console types out results from his AI agents and automations.">
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/viroopramagiri/"><b>LinkedIn</b></a> &nbsp;·&nbsp;
   <a href="#the-road-so-far"><b>Journey</b></a> &nbsp;·&nbsp;
   <a href="#case-files"><b>Case files</b></a> &nbsp;·&nbsp;
   <a href="#on-stage"><b>On stage</b></a> &nbsp;·&nbsp;
@@ -13,15 +12,13 @@
 
 ## Shipped, month by month
 
-My little colleague walks my GitHub contribution calendar. Each active month gets a parcel, and its days light up when it lands. The calendar reflects activity visible on my public profile and is refreshed daily.
-
 <img src="assets/contributions.svg" width="100%" alt="A pictogram figure walks along Viroop's GitHub contribution calendar, throws a parcel into each month with contributions, then ducks for cover as it explodes and fills the active days">
 
 <br>
 
 ## The road so far
 
-A decade of automation delivery for global Fortune 500 companies in Hyderabad, then a flight to Barcelona to begin an international career, building AI agents and multi-cloud automation at Otto Group one.O.
+12+ years of automation delivery — 10 years for global Fortune 500s in Hyderabad, ~3 years building AI agents and multi-cloud automation in Barcelona.
 
 <img src="assets/journey.svg" width="100%" alt="An illustrated career journey from graduation in 2014 through five companies in Hyderabad, followed by a flight to Otto Group one.O in Barcelona.">
 
@@ -29,7 +26,7 @@ A decade of automation delivery for global Fortune 500 companies in Hyderabad, t
 
 ## How I work
 
-I empower customers by turning their challenges into practical solutions. Together, we find the opportunity, bring the right mix of AI, automation and cloud to life, and keep improving the result after launch.
+I turn operational bottlenecks into working systems — finding the right lever across AI, automation, and cloud, shipping it fast, and iterating once it's live.
 
 <img src="assets/process.svg" width="100%" alt="From customer challenge to lasting impact: discover the challenge, design around processes, data and risks, build with agents, bots and cloud, validate with evaluations, guardrails and tests, then deploy, monitor and improve.">
 
@@ -74,7 +71,7 @@ I empower customers by turning their challenges into practical solutions. Togeth
 
 ## On stage
 
-I share what I build. Talks I've given at Otto Group one.O's tech conferences:
+From production lessons to the stage at Otto Group one.O's tech conferences:
 
 <table>
   <tr>
@@ -82,11 +79,11 @@ I share what I build. Talks I've given at Otto Group one.O's tech conferences:
     <th width="60%">What it's about</th>
   </tr>
   <tr>
-    <td><a href="https://sessionize.com/s/viroopramagiri/discovering-the-future-of-custom-ai-build-your-own/178848"><b>Discovering the Future of Custom AI: Build Your Own Agent</b></a></td>
+    <td><a href="https://sessionize.com/s/viroopramagiri/discovering-the-future-of-custom-ai-build-your-own/178848"><b>Discovering the Future of Custom AI</b><br>– Build Your Own Agent</a></td>
     <td>Over a hundred vendors means over a hundred invoice layouts. How to build an AI agent that extracts data from scanned invoices and works out image orientation.</td>
   </tr>
   <tr>
-    <td><a href="https://sessionize.com/s/viroopramagiri/small-talk-big-bill-a-practical-look-at-smarter-ai/178850"><b>Small Talk, Big Bill: A Practical Look at Smarter AI Routing</b></a></td>
+    <td><a href="https://sessionize.com/s/viroopramagiri/small-talk-big-bill-a-practical-look-at-smarter-ai/178850"><b>Small Talk, Big Bill</b><br>– A Practical Look at Smarter AI Routing</a></td>
     <td>What does it cost when someone tells your AI "Hello"? Routing each request to the right model, or to no model at all, with guardrails, fallbacks and cost tracking.</td>
   </tr>
 </table>
@@ -105,7 +102,7 @@ I share what I build. Talks I've given at Otto Group one.O's tech conferences:
 
 **Certified:** [UiPath Advanced RPA Developer](https://credentials.uipath.com/d6825e20-59ec-409b-b2bb-721c72cd32e2) · [Blue Prism Accredited Developer](https://www.credly.com/badges/11be5fb6-00c8-49f2-8032-22c2aaba0f95) · [Google Cloud Skills Badges](https://www.cloudskillsboost.google/public_profiles/b61a33f0-9c1e-4c66-9e70-038d9555ab8f)
 
-**Recent learning:** Claude Code: Designing Multi-Model AI Systems (Jul 2026) · Spec-Driven Development with GitHub Spec Kit (Jun 2026) · LLM Evaluations and Grounding Techniques (Jun 2026) — [LinkedIn credentials](https://www.linkedin.com/in/viroopramagiri/details/certifications/)
+**Recent learning:** Claude Code: Designing Multi-Model AI Systems · Spec-Driven Development with GitHub Spec Kit · LLM Evaluations and Grounding Techniques — [LinkedIn credentials](https://www.linkedin.com/in/viroopramagiri/details/certifications/)
 
 **Said about me:**
 
@@ -118,6 +115,6 @@ I share what I build. Talks I've given at Otto Group one.O's tech conferences:
 <br>
 
 <p align="center">
-  <b>Looking to automate a process?</b><br>
-  <a href="https://www.linkedin.com/in/viroopramagiri/">Let's connect on LinkedIn →</a>
+  <b>Got a bottleneck, an idea, or a messy workflow?</b><br>
+  <a href="https://www.linkedin.com/in/viroopramagiri/">Open to freelance &amp; collaborations — Let's build →</a>
 </p>

@@ -118,7 +118,6 @@ def hero() -> str:
   <text x="48" y="160" font-family="{SANS}" font-size="16.5" fill="#cfe0da">I help enterprises scale with AI agents and</text>
   <text x="48" y="183" font-family="{SANS}" font-size="16.5" fill="#cfe0da">automation on AWS, Azure and Google Cloud.</text>
   <text x="48" y="228" font-family="{SANS}" font-size="12.5" fill="#8fa7a0" letter-spacing=".6">AI AGENTS · RAG · LLMOPS · AUTOMATION · MULTI-CLOUD</text>
-  <text x="48" y="249" font-family="{SANS}" font-size="12.5" fill="#8fa7a0" letter-spacing=".6">OTTO GROUP ONE.O · BARCELONA</text>
   <path d="M430 {height - 26}H{console_x - 8}" stroke="#2e434d" stroke-width="2" stroke-linecap="round"/>
   <g transform="translate({figure_x} {height - 27}) scale(1.6) translate(-{figure_x} {-(height - 27)})">{pictogram(figure_x, height - 27, "#e8f0ed", DEEP, near_arm=(100, 45), far_arm=(-10, 18))}</g>
   <g>
